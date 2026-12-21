@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日 Big-O</title>
+  <meta name="description" content="每天一題時間／空間複雜度猜謎，照 NeetCode 150 主題分類，Python 與 C# 雙版本。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🧠</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>每日 Big-O</h1>
+      <nav class="tabs" aria-label="頁面切換">
+        <button type="button" class="tab is-active" data-view="quiz">今日題目</button>
+        <button type="button" class="tab" data-view="bank">題庫</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="stats" class="stats" aria-label="作答紀錄"></section>
+
+    <section id="view-quiz" class="view">
+      <div class="settings">
+        <label class="field">
+          <span>目前練到</span>
+          <select id="focus"></select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="ask-space">
+          <span>加問空間複雜度</span>
+        </label>
+        <div class="seg" role="group" aria-label="程式語言">
+          <button type="button" data-lang="python">Python</button>
+          <button type="button" data-lang="csharp">C#</button>
+        </div>
+      </div>
+
+      <article id="card" class="card" aria-live="polite">
+        <p class="muted">題目載入中…</p>
+      </article>
+
+      <div class="actions">
+        <button type="button" id="practice" class="btn-ghost">再練一題（不計入紀錄）</button>
+        <button type="button" id="back-daily" class="btn-ghost" hidden>回到今日題目</button>
+      </div>
+    </section>
+
+    <section id="view-bank" class="view" hidden>
+      <div class="bank-head">
+        <p id="bank-summary" class="muted"></p>
+        <label class="check">
+          <input type="checkbox" id="only-unseen">
+          <span>只顯示還沒看過的</span>
+        </label>
+      </div>
+      <div id="bank"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>答案一律取「最緊的上界」（tight bound）。例如 O(n) 的演算法雖然也屬於 O(n²)，這裡只有 O(n) 算對。</p>
+    <p>C# 片段省略了 <code>using System; using System.Collections.Generic; using System.Linq;</code>。作答紀錄只存在這台裝置的瀏覽器裡。</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

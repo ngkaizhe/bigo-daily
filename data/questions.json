@@ -1,0 +1,2551 @@
+{
+  "version": 1,
+  "topics": [
+    { "key": "arrays", "name": "Arrays & Hashing" },
+    { "key": "two-pointers", "name": "Two Pointers" },
+    { "key": "sliding-window", "name": "Sliding Window" },
+    { "key": "stack", "name": "Stack" },
+    { "key": "binary-search", "name": "Binary Search" },
+    { "key": "linked-list", "name": "Linked List" },
+    { "key": "trees", "name": "Trees" },
+    { "key": "tries", "name": "Tries" },
+    { "key": "heap", "name": "Heap / Priority Queue" },
+    { "key": "backtracking", "name": "Backtracking" },
+    { "key": "graphs", "name": "Graphs" },
+    { "key": "advanced-graphs", "name": "Advanced Graphs" },
+    { "key": "intervals", "name": "Intervals" },
+    { "key": "dp-1d", "name": "1-D Dynamic Programming" },
+    { "key": "dp-2d", "name": "2-D Dynamic Programming" },
+    { "key": "greedy", "name": "Greedy" },
+    { "key": "math", "name": "Math & Geometry" },
+    { "key": "bits", "name": "Bit Manipulation" }
+  ],
+  "questions": [
+    {
+      "id": "arrays-001",
+      "topic": "arrays",
+      "title": "在 list 裡找共同元素",
+      "context": "n = len(a)，m = len(b)，a 和 b 都是 list",
+      "code": {
+        "python": [
+          "def has_common(a, b):",
+          "    for x in a:",
+          "        if x in b:",
+          "            return True",
+          "    return False"
+        ],
+        "csharp": [
+          "bool HasCommon(List<int> a, List<int> b)",
+          "{",
+          "    foreach (var x in a)",
+          "    {",
+          "        if (b.Contains(x))",
+          "            return true;",
+          "    }",
+          "    return false;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n·m)", "choices": ["O(n + m)", "O(n·m)", "O(n log m)", "O(n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(m)", "O(n + m)"] },
+      "explain": "`x in b` 對 list 是從頭掃到尾的線性搜尋，最壞要看完 m 個元素（C# 的 `List.Contains` 也一樣）。外層跑 n 次、每次最多 O(m)，所以是 O(n·m)。\n\n沒有配置跟輸入大小成比例的空間，空間 O(1)。\n\n把 b 先轉成 set／HashSet，每次查詢就變成平均 O(1)，見下一題。"
+    },
+    {
+      "id": "arrays-002",
+      "topic": "arrays",
+      "title": "先轉 set 再找共同元素",
+      "context": "n = len(a)，m = len(b)",
+      "code": {
+        "python": [
+          "def has_common(a, b):",
+          "    lookup = set(b)",
+          "    for x in a:",
+          "        if x in lookup:",
+          "            return True",
+          "    return False"
+        ],
+        "csharp": [
+          "bool HasCommon(List<int> a, List<int> b)",
+          "{",
+          "    var lookup = new HashSet<int>(b);",
+          "    foreach (var x in a)",
+          "    {",
+          "        if (lookup.Contains(x))",
+          "            return true;",
+          "    }",
+          "    return false;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n + m)", "choices": ["O(n + m)", "O(n·m)", "O(n log m)", "O(m)"] },
+      "space": { "answer": "O(m)", "choices": ["O(1)", "O(n)", "O(m)", "O(n·m)"] },
+      "explain": "建 set 要把 b 的 m 個元素全部放進去，O(m)。之後 n 次查詢，每次平均 O(1)，合計 O(n + m)。\n\nset 存了 m 個元素，空間 O(m)。\n\n注意 hash 查詢是「平均」O(1)，極端碰撞時會退化，面試一般以平均情況計算。"
+    },
+    {
+      "id": "arrays-003",
+      "topic": "arrays",
+      "title": "把字元往前接來反轉字串",
+      "context": "n = len(s)",
+      "code": {
+        "python": [
+          "def reverse_text(s):",
+          "    result = \"\"",
+          "    for ch in s:",
+          "        result = ch + result",
+          "    return result"
+        ],
+        "csharp": [
+          "string ReverseText(string s)",
+          "{",
+          "    string result = \"\";",
+          "    foreach (char ch in s)",
+          "    {",
+          "        result = ch + result;",
+          "    }",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "explain": "字串是不可變的，`ch + result` 每次都會建一個新字串，把 result 整段複製過去。第 i 圈複製約 i 個字元，1 + 2 + … + n = n(n+1)/2，所以是 O(n²)。\n\n同一時間只留著目前的 result（舊的會被回收），空間 O(n)。\n\n改法：Python 收集到 list 再 `''.join(...)`，C# 用 `StringBuilder` 或 char 陣列。補充：CPython 對 `s += ch`（往後接）有就地擴充的優化，有時看起來接近 O(n)，但那是實作細節、不保證；往前接完全吃不到這個優化。"
+    },
+    {
+      "id": "arrays-004",
+      "topic": "arrays",
+      "title": "每圈切片再加總",
+      "context": "n = len(nums)",
+      "code": {
+        "python": [
+          "def sum_of_prefix_sums(nums):",
+          "    total = 0",
+          "    for i in range(len(nums)):",
+          "        total += sum(nums[:i + 1])",
+          "    return total"
+        ],
+        "csharp": [
+          "long SumOfPrefixSums(int[] nums)",
+          "{",
+          "    long total = 0;",
+          "    for (int i = 0; i < nums.Length; i++)",
+          "    {",
+          "        total += nums[..(i + 1)].Sum();",
+          "    }",
+          "    return total;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(n³)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "explain": "`nums[:i + 1]` 會複製出一個新的 list（C# 對陣列用 range `nums[..(i + 1)]` 也會複製出新陣列），複製 i+1 個元素再加總，每圈 O(i)。全部加起來 O(n²)。\n\n每圈的暫時切片最長 n 個元素，用完就丟，所以額外空間是 O(n)，不是 O(n²)。\n\n用一個變數邊走邊累加 prefix sum，就能降到 O(n) 時間、O(1) 空間。"
+    },
+    {
+      "id": "arrays-005",
+      "topic": "arrays",
+      "title": "用 26 格計數判斷字母重組",
+      "context": "n = len(s)，字串只含小寫英文字母",
+      "code": {
+        "python": [
+          "def is_anagram(s, t):",
+          "    if len(s) != len(t):",
+          "        return False",
+          "    count = [0] * 26",
+          "    for a, b in zip(s, t):",
+          "        count[ord(a) - ord('a')] += 1",
+          "        count[ord(b) - ord('a')] -= 1",
+          "    return all(c == 0 for c in count)"
+        ],
+        "csharp": [
+          "bool IsAnagram(string s, string t)",
+          "{",
+          "    if (s.Length != t.Length) return false;",
+          "    var count = new int[26];",
+          "    for (int i = 0; i < s.Length; i++)",
+          "    {",
+          "        count[s[i] - 'a']++;",
+          "        count[t[i] - 'a']--;",
+          "    }",
+          "    return count.All(c => c == 0);",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(n log n)", "O(log n)"] },
+      "explain": "一次走過兩個字串，O(n)。最後的 `all(...)` 只看 26 格，是常數時間。\n\ncount 固定 26 格，不會隨 n 變大，所以空間是 O(1)。這是常見的陷阱：「有開陣列」不代表空間是 O(n)，要看它會不會跟著輸入長大。\n\n如果字元集不限（例如任意 Unicode），改用 dict 計數，空間就要看相異字元數。"
+    },
+    {
+      "id": "arrays-006",
+      "topic": "arrays",
+      "title": "排序後當 key 分組",
+      "context": "共 n 個字，每個字長度最多 k",
+      "code": {
+        "python": [
+          "def group_by_letters(words):",
+          "    groups = {}",
+          "    for w in words:",
+          "        key = \"\".join(sorted(w))",
+          "        groups.setdefault(key, []).append(w)",
+          "    return list(groups.values())"
+        ],
+        "csharp": [
+          "List<List<string>> GroupByLetters(string[] words)",
+          "{",
+          "    var groups = new Dictionary<string, List<string>>();",
+          "    foreach (var w in words)",
+          "    {",
+          "        var chars = w.ToCharArray();",
+          "        Array.Sort(chars);",
+          "        var key = new string(chars);",
+          "        if (!groups.ContainsKey(key))",
+          "            groups[key] = new List<string>();",
+          "        groups[key].Add(w);",
+          "    }",
+          "    return groups.Values.ToList();",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n·k log k)", "choices": ["O(n·k)", "O(n·k log k)", "O(n log n)", "O(n²·k)"] },
+      "space": { "answer": "O(n·k)", "choices": ["O(n)", "O(k)", "O(n·k)", "O(n²)"] },
+      "explain": "每個字排序 O(k log k)，做 n 次 → O(n·k log k)。組 key、算 hash 是 O(k)，被排序的成本蓋過。\n\n字典裡存了所有 key 和原本的字，總長度 O(n·k)。\n\n如果改用「26 格的字母計數」當 key，就不用排序，可以降到 O(n·k)。"
+    },
+    {
+      "id": "arrays-007",
+      "topic": "arrays",
+      "title": "找最長連續整數段",
+      "context": "n = len(nums)",
+      "code": {
+        "python": [
+          "def longest_run(nums):",
+          "    seen = set(nums)",
+          "    best = 0",
+          "    for x in seen:",
+          "        if x - 1 not in seen:",
+          "            length = 1",
+          "            while x + length in seen:",
+          "                length += 1",
+          "            best = max(best, length)",
+          "    return best"
+        ],
+        "csharp": [
+          "int LongestRun(int[] nums)",
+          "{",
+          "    var seen = new HashSet<int>(nums);",
+          "    int best = 0;",
+          "    foreach (var x in seen)",
+          "    {",
+          "        if (!seen.Contains(x - 1))",
+          "        {",
+          "            int length = 1;",
+          "            while (seen.Contains(x + length))",
+          "                length++;",
+          "            best = Math.Max(best, length);",
+          "        }",
+          "    }",
+          "    return best;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "explain": "看起來是兩層迴圈，但 while 只會從「連續段的起點」（`x - 1` 不存在）開始走。每個數字只會被它所屬那一段的起點走到一次，所以所有 while 加起來最多 n 步。外層 n 次＋內層總共 n 次 = O(n)，這就是攤提分析。\n\nset 存 n 個數，空間 O(n)。\n\n如果拿掉 `x - 1 not in seen` 這個判斷，每個數字都會往後走一遍，最壞就變 O(n²)。"
+    },
+    {
+      "id": "arrays-008",
+      "topic": "arrays",
+      "title": "一直從頭拿元素",
+      "context": "n = len(nums)",
+      "code": {
+        "python": [
+          "def drain(nums):",
+          "    total = 0",
+          "    while nums:",
+          "        total += nums.pop(0)",
+          "    return total"
+        ],
+        "csharp": [
+          "long Drain(List<int> nums)",
+          "{",
+          "    long total = 0;",
+          "    while (nums.Count > 0)",
+          "    {",
+          "        total += nums[0];",
+          "        nums.RemoveAt(0);",
+          "    }",
+          "    return total;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "explain": "Python 的 list 和 C# 的 List<T> 底層都是連續陣列。移掉第 0 個元素，後面全部都要往前搬一格，成本是目前長度。n + (n−1) + … + 1 = O(n²)。\n\n沒有額外配置，空間 O(1)。\n\n從尾巴拿（`pop()`／`RemoveAt(Count - 1)`）是 O(1)；真的要從頭拿，Python 用 `collections.deque.popleft()`，C# 用 `Queue<T>.Dequeue()`，都是 O(1)。"
+    },
+    {
+      "id": "arrays-009",
+      "topic": "arrays",
+      "title": "排序後檢查重複",
+      "context": "n = len(nums)",
+      "code": {
+        "python": [
+          "def has_duplicate(nums):",
+          "    ordered = sorted(nums)",
+          "    for i in range(1, len(ordered)):",
+          "        if ordered[i] == ordered[i - 1]:",
+          "            return True",
+          "    return False"
+        ],
+        "csharp": [
+          "bool HasDuplicate(int[] nums)",
+          "{",
+          "    var ordered = (int[])nums.Clone();",
+          "    Array.Sort(ordered);",
+          "    for (int i = 1; i < ordered.Length; i++)",
+          "    {",
+          "        if (ordered[i] == ordered[i - 1])",
+          "            return true;",
+          "    }",
+          "    return false;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "explain": "排序 O(n log n) 主導，後面掃一次 O(n)，合計 O(n log n)。\n\n`sorted()` 會回傳一個新的 list（C# 這裡也 Clone 了一份），所以額外空間是 O(n)。如果直接 `nums.sort()` 就地排序，額外空間就看排序演算法本身。\n\n用 set 可以做到 O(n) 時間，同樣要 O(n) 空間。"
+    },
+    {
+      "id": "two-pointers-001",
+      "topic": "two-pointers",
+      "title": "雙指標判斷回文",
+      "context": "n = len(s)",
+      "code": {
+        "python": [
+          "def is_palindrome(s):",
+          "    left, right = 0, len(s) - 1",
+          "    while left < right:",
+          "        if s[left] != s[right]:",
+          "            return False",
+          "        left += 1",
+          "        right -= 1",
+          "    return True"
+        ],
+        "csharp": [
+          "bool IsPalindrome(string s)",
+          "{",
+          "    int left = 0, right = s.Length - 1;",
+          "    while (left < right)",
+          "    {",
+          "        if (s[left] != s[right])",
+          "            return false;",
+          "        left++;",
+          "        right--;",
+          "    }",
+          "    return true;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "兩個指標從兩端往中間靠，最多 n/2 圈，O(n)。只用兩個整數變數，空間 O(1)。\n\n對照：Python 的 `s == s[::-1]` 也是 O(n) 時間，但 `[::-1]` 會複製出一個新字串，空間是 O(n)。"
+    },
+    {
+      "id": "two-pointers-002",
+      "topic": "two-pointers",
+      "title": "排序後找三數和為 0",
+      "context": "n = len(nums)",
+      "code": {
+        "python": [
+          "def has_zero_triplet(nums):",
+          "    nums.sort()",
+          "    for i in range(len(nums)):",
+          "        left, right = i + 1, len(nums) - 1",
+          "        while left < right:",
+          "            s = nums[i] + nums[left] + nums[right]",
+          "            if s == 0:",
+          "                return True",
+          "            if s < 0:",
+          "                left += 1",
+          "            else:",
+          "                right -= 1",
+          "    return False"
+        ],
+        "csharp": [
+          "bool HasZeroTriplet(int[] nums)",
+          "{",
+          "    Array.Sort(nums);",
+          "    for (int i = 0; i < nums.Length; i++)",
+          "    {",
+          "        int left = i + 1, right = nums.Length - 1;",
+          "        while (left < right)",
+          "        {",
+          "            int s = nums[i] + nums[left] + nums[right];",
+          "            if (s == 0) return true;",
+          "            if (s < 0) left++;",
+          "            else right--;",
+          "        }",
+          "    }",
+          "    return false;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n²)", "choices": ["O(n log n)", "O(n²)", "O(n³)", "O(n² log n)"] },
+      "explain": "排序 O(n log n)。外層 n 次，每次內層的 left、right 從兩端往中間收，最多 n 步 → O(n²)，蓋過排序的成本。\n\n暴力三層迴圈是 O(n³)，雙指標把最內層省掉了。\n\n（這題不問空間：就地排序的額外空間要看語言的排序實作，Python 的 Timsort 最壞 O(n)，C# 的 introsort 是 O(log n)。）"
+    },
+    {
+      "id": "two-pointers-003",
+      "topic": "two-pointers",
+      "title": "讀寫雙指標去除重複",
+      "context": "n = len(nums)，nums 已排序",
+      "code": {
+        "python": [
+          "def dedupe_sorted(nums):",
+          "    if not nums:",
+          "        return 0",
+          "    write = 1",
+          "    for read in range(1, len(nums)):",
+          "        if nums[read] != nums[write - 1]:",
+          "            nums[write] = nums[read]",
+          "            write += 1",
+          "    return write"
+        ],
+        "csharp": [
+          "int DedupeSorted(int[] nums)",
+          "{",
+          "    if (nums.Length == 0) return 0;",
+          "    int write = 1;",
+          "    for (int read = 1; read < nums.Length; read++)",
+          "    {",
+          "        if (nums[read] != nums[write - 1])",
+          "        {",
+          "            nums[write] = nums[read];",
+          "            write++;",
+          "        }",
+          "    }",
+          "    return write;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "read 從頭走到尾一次，write 只會在 read 後面，每圈 O(1)，合計 O(n)。直接覆寫原陣列，空間 O(1)。\n\n下一題是同樣目標、但用「刪除」來做的版本，複雜度差很多。"
+    },
+    {
+      "id": "two-pointers-004",
+      "topic": "two-pointers",
+      "title": "邊走邊刪除重複（最壞情況）",
+      "context": "n = len(nums)，nums 已排序；問最壞情況",
+      "code": {
+        "python": [
+          "def dedupe_sorted(nums):",
+          "    i = 1",
+          "    while i < len(nums):",
+          "        if nums[i] == nums[i - 1]:",
+          "            del nums[i]",
+          "        else:",
+          "            i += 1",
+          "    return len(nums)"
+        ],
+        "csharp": [
+          "int DedupeSorted(List<int> nums)",
+          "{",
+          "    int i = 1;",
+          "    while (i < nums.Count)",
+          "    {",
+          "        if (nums[i] == nums[i - 1])",
+          "            nums.RemoveAt(i);",
+          "        else",
+          "            i++;",
+          "    }",
+          "    return nums.Count;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "迴圈本身最多跑 n 圈，但 `del nums[i]`／`RemoveAt(i)` 要把 i 後面的元素全部往前搬，成本 O(n − i)。最壞情況是所有元素都一樣：每圈都在 i = 1 刪除，每次搬 n−1、n−2、… 個 → O(n²)。\n\n沒有額外配置，空間 O(1)。\n\n上一題的讀寫雙指標只做覆寫、不做刪除，所以是 O(n)。"
+    },
+    {
+      "id": "sliding-window-001",
+      "topic": "sliding-window",
+      "title": "最長不重複子字串",
+      "context": "n = len(s)",
+      "code": {
+        "python": [
+          "def longest_unique(s):",
+          "    window = set()",
+          "    left = 0",
+          "    best = 0",
+          "    for right in range(len(s)):",
+          "        while s[right] in window:",
+          "            window.remove(s[left])",
+          "            left += 1",
+          "        window.add(s[right])",
+          "        best = max(best, right - left + 1)",
+          "    return best"
+        ],
+        "csharp": [
+          "int LongestUnique(string s)",
+          "{",
+          "    var window = new HashSet<char>();",
+          "    int left = 0, best = 0;",
+          "    for (int right = 0; right < s.Length; right++)",
+          "    {",
+          "        while (window.Contains(s[right]))",
+          "        {",
+          "            window.Remove(s[left]);",
+          "            left++;",
+          "        }",
+          "        window.Add(s[right]);",
+          "        best = Math.Max(best, right - left + 1);",
+          "    }",
+          "    return best;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "explain": "for 裡面有 while，但 left 只會往右走、不會回頭，最多走 n 步。每個字元最多被加入 window 一次、移除一次，所以全部 while 加起來 O(n)，整體 O(n)。\n\n滑動視窗題看到「迴圈裡有迴圈」先別急著說 O(n²)，要看內層的指標有沒有回頭。\n\n（這題不問空間：window 大小取決於相異字元數，字元集固定時是 O(1)，不固定時是 O(n)。）"
+    },
+    {
+      "id": "sliding-window-002",
+      "topic": "sliding-window",
+      "title": "每個視窗都重新加總",
+      "context": "n = len(nums)，視窗長度 k ≤ n",
+      "code": {
+        "python": [
+          "def max_window_sum(nums, k):",
+          "    best = float(\"-inf\")",
+          "    for i in range(len(nums) - k + 1):",
+          "        best = max(best, sum(nums[i:i + k]))",
+          "    return best"
+        ],
+        "csharp": [
+          "long MaxWindowSum(int[] nums, int k)",
+          "{",
+          "    long best = long.MinValue;",
+          "    for (int i = 0; i + k <= nums.Length; i++)",
+          "    {",
+          "        best = Math.Max(best, nums[i..(i + k)].Sum());",
+          "    }",
+          "    return best;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n·k)", "choices": ["O(n)", "O(n·k)", "O(n + k)", "O(k log n)"] },
+      "space": { "answer": "O(k)", "choices": ["O(1)", "O(k)", "O(n)", "O(n·k)"] },
+      "explain": "每個起點都把長度 k 的切片複製出來再加總，O(k)。共有 n − k + 1 個起點 → O((n − k + 1)·k)，一般寫成 O(n·k)。\n\n切片暫存 k 個元素、用完就丟，空間 O(k)。\n\n真正的滑動視窗是「加進右邊新元素、扣掉左邊舊元素」，每步 O(1)，整體 O(n)、空間 O(1)，見下一題。"
+    },
+    {
+      "id": "sliding-window-003",
+      "topic": "sliding-window",
+      "title": "固定長度視窗的滑動加總",
+      "context": "n = len(nums)，視窗長度 k ≤ n",
+      "code": {
+        "python": [
+          "def max_window_sum(nums, k):",
+          "    window = 0",
+          "    for i in range(k):",
+          "        window += nums[i]",
+          "    best = window",
+          "    for i in range(k, len(nums)):",
+          "        window += nums[i] - nums[i - k]",
+          "        best = max(best, window)",
+          "    return best"
+        ],
+        "csharp": [
+          "long MaxWindowSum(int[] nums, int k)",
+          "{",
+          "    long window = 0;",
+          "    for (int i = 0; i < k; i++)",
+          "        window += nums[i];",
+          "    long best = window;",
+          "    for (int i = k; i < nums.Length; i++)",
+          "    {",
+          "        window += nums[i] - nums[i - k];",
+          "        best = Math.Max(best, window);",
+          "    }",
+          "    return best;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n·k)", "O(k)", "O(n log k)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(k)", "O(n)", "O(log n)"] },
+      "explain": "第一個迴圈 k 步，第二個迴圈 n − k 步，合計 n 步，每步 O(1) → O(n)。跟 k 多大無關。\n\n只用幾個變數，空間 O(1)。這就是滑動視窗相對於「每次重算」的好處。"
+    },
+    {
+      "id": "stack-001",
+      "topic": "stack",
+      "title": "括號配對",
+      "context": "n = len(s)",
+      "code": {
+        "python": [
+          "def is_valid(s):",
+          "    pairs = {')': '(', ']': '[', '}': '{'}",
+          "    stack = []",
+          "    for ch in s:",
+          "        if ch in pairs:",
+          "            if not stack or stack.pop() != pairs[ch]:",
+          "                return False",
+          "        else:",
+          "            stack.append(ch)",
+          "    return not stack"
+        ],
+        "csharp": [
+          "bool IsValid(string s)",
+          "{",
+          "    var pairs = new Dictionary<char, char> { [')'] = '(', [']'] = '[', ['}'] = '{' };",
+          "    var stack = new Stack<char>();",
+          "    foreach (char ch in s)",
+          "    {",
+          "        if (pairs.ContainsKey(ch))",
+          "        {",
+          "            if (stack.Count == 0 || stack.Pop() != pairs[ch])",
+          "                return false;",
+          "        }",
+          "        else",
+          "        {",
+          "            stack.Push(ch);",
+          "        }",
+          "    }",
+          "    return stack.Count == 0;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "每個字元處理一次，push／pop 都是 O(1)，合計 O(n)。\n\n最壞情況是全部都是左括號，例如 `((((((`，stack 會長到 n，空間 O(n)。pairs 只有 3 組，是常數。"
+    },
+    {
+      "id": "stack-002",
+      "topic": "stack",
+      "title": "單調堆疊找下一個更大的數",
+      "context": "n = len(nums)",
+      "code": {
+        "python": [
+          "def next_greater(nums):",
+          "    result = [-1] * len(nums)",
+          "    stack = []  # 存索引",
+          "    for i, x in enumerate(nums):",
+          "        while stack and nums[stack[-1]] < x:",
+          "            result[stack.pop()] = x",
+          "        stack.append(i)",
+          "    return result"
+        ],
+        "csharp": [
+          "int[] NextGreater(int[] nums)",
+          "{",
+          "    var result = Enumerable.Repeat(-1, nums.Length).ToArray();",
+          "    var stack = new Stack<int>(); // 存索引",
+          "    for (int i = 0; i < nums.Length; i++)",
+          "    {",
+          "        while (stack.Count > 0 && nums[stack.Peek()] < nums[i])",
+          "            result[stack.Pop()] = nums[i];",
+          "        stack.Push(i);",
+          "    }",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "又是「for 裡面有 while」。關鍵是每個索引只會被 push 一次、最多被 pop 一次，所以 while 全部加起來不超過 n 次。整體 O(n)（攤提）。\n\nresult 是 n 格，stack 最壞（遞減序列）也會存 n 個索引，空間 O(n)。"
+    },
+    {
+      "id": "stack-003",
+      "topic": "stack",
+      "title": "用 min() 取最小值的堆疊",
+      "context": "問的是 get_min 呼叫一次的成本；n = 目前堆疊裡的元素數",
+      "code": {
+        "python": [
+          "class MinStack:",
+          "    def __init__(self):",
+          "        self.items = []",
+          "",
+          "    def push(self, x):",
+          "        self.items.append(x)",
+          "",
+          "    def get_min(self):",
+          "        return min(self.items)"
+        ],
+        "csharp": [
+          "class MinStack",
+          "{",
+          "    private readonly List<int> items = new List<int>();",
+          "",
+          "    public void Push(int x) => items.Add(x);",
+          "",
+          "    public int GetMin() => items.Min();",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "`min(...)`／`Min()` 要掃過所有元素才知道誰最小，每次 O(n)。只是掃描，沒有複製，額外空間 O(1)。\n\n標準解法是多維護一個「到目前為止的最小值」堆疊，push 時一起推、pop 時一起彈，get_min 就變成 O(1)，代價是多 O(n) 空間。用空間換時間的典型例子。"
+    },
+    {
+      "id": "binary-search-001",
+      "topic": "binary-search",
+      "title": "經典二分搜",
+      "context": "n = len(nums)，nums 已排序",
+      "code": {
+        "python": [
+          "def search(nums, target):",
+          "    lo, hi = 0, len(nums) - 1",
+          "    while lo <= hi:",
+          "        mid = (lo + hi) // 2",
+          "        if nums[mid] == target:",
+          "            return mid",
+          "        if nums[mid] < target:",
+          "            lo = mid + 1",
+          "        else:",
+          "            hi = mid - 1",
+          "    return -1"
+        ],
+        "csharp": [
+          "int Search(int[] nums, int target)",
+          "{",
+          "    int lo = 0, hi = nums.Length - 1;",
+          "    while (lo <= hi)",
+          "    {",
+          "        int mid = lo + (hi - lo) / 2;",
+          "        if (nums[mid] == target) return mid;",
+          "        if (nums[mid] < target) lo = mid + 1;",
+          "        else hi = mid - 1;",
+          "    }",
+          "    return -1;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(log n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "explain": "每圈把搜尋範圍砍掉一半：n → n/2 → n/4 → … → 1，要砍 log₂n 次。\n\n感受一下數字：n = 1,000 大約 10 圈，n = 1,000,000 大約 20 圈，n = 10 億大約 30 圈。資料量乘以 1000，只多 10 圈，這就是 log n。\n\n迴圈版只用幾個變數，空間 O(1)。"
+    },
+    {
+      "id": "binary-search-002",
+      "topic": "binary-search",
+      "title": "一直除以 2",
+      "context": "n 是正整數，以 n 的數值大小來看",
+      "code": {
+        "python": [
+          "def halvings(n):",
+          "    steps = 0",
+          "    while n > 1:",
+          "        n //= 2",
+          "        steps += 1",
+          "    return steps"
+        ],
+        "csharp": [
+          "int Halvings(int n)",
+          "{",
+          "    int steps = 0;",
+          "    while (n > 1)",
+          "    {",
+          "        n /= 2;",
+          "        steps++;",
+          "    }",
+          "    return steps;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(log n)", "choices": ["O(1)", "O(log n)", "O(√n)", "O(n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "explain": "這段在問：「n 要除以 2 幾次才會變成 1？」答案就是 log₂n 的定義。n = 1024 要 10 圈；n 翻倍只多 1 圈。\n\n記一個口訣：每圈把問題「乘上或除以一個常數」→ log n；每圈「加上或減掉一個常數」→ n。"
+    },
+    {
+      "id": "binary-search-003",
+      "topic": "binary-search",
+      "title": "外層線性、內層翻倍",
+      "context": "n 是正整數",
+      "code": {
+        "python": [
+          "def count_steps(n):",
+          "    count = 0",
+          "    for i in range(n):",
+          "        j = 1",
+          "        while j < n:",
+          "            j *= 2",
+          "            count += 1",
+          "    return count"
+        ],
+        "csharp": [
+          "long CountSteps(int n)",
+          "{",
+          "    long count = 0;",
+          "    for (int i = 0; i < n; i++)",
+          "    {",
+          "        long j = 1;",
+          "        while (j < n)",
+          "        {",
+          "            j *= 2;",
+          "            count++;",
+          "        }",
+          "    }",
+          "    return count;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "explain": "內層的 j 從 1 開始每次乘 2，到 n 要 log₂n 圈，而且跟 i 無關。外層 n 次 × 內層 log n 次 = O(n log n)。\n\n對照：如果內層是 `j += 2`，就要 n/2 圈，整體變成 O(n²)。只差一個運算子，複雜度差很多。"
+    },
+    {
+      "id": "binary-search-004",
+      "topic": "binary-search",
+      "title": "從 i 開始翻倍（進階）",
+      "context": "n 是正整數；注意內層的起點是 i",
+      "code": {
+        "python": [
+          "def count_steps(n):",
+          "    count = 0",
+          "    for i in range(1, n + 1):",
+          "        j = i",
+          "        while j <= n:",
+          "            j *= 2",
+          "            count += 1",
+          "    return count"
+        ],
+        "csharp": [
+          "long CountSteps(int n)",
+          "{",
+          "    long count = 0;",
+          "    for (int i = 1; i <= n; i++)",
+          "    {",
+          "        long j = i;",
+          "        while (j <= n)",
+          "        {",
+          "            j *= 2;",
+          "            count++;",
+          "        }",
+          "    }",
+          "    return count;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "explain": "直覺會說 O(n log n)，但內層起點是 i：從 i 翻倍到超過 n，只要約 log₂(n/i) + 1 圈，i 越大圈數越少。\n\n分組來算：i 在 (n/2, n] 的約 n/2 個，每個跑 1 圈；i 在 (n/4, n/2] 的約 n/4 個，每個跑 2 圈；i 在 (n/8, n/4] 的跑 3 圈……\n\n總和 ≈ n·(1/2 + 2/4 + 3/8 + 4/16 + …) = n·2 = 2n，所以是 O(n)。\n\n重點：內層「看起來」是 log n，但如果它的範圍跟外層變數有關，要實際加總，不能直接相乘。"
+    },
+    {
+      "id": "binary-search-005",
+      "topic": "binary-search",
+      "title": "用切片寫的遞迴二分搜",
+      "context": "n = len(nums)，nums 已排序",
+      "code": {
+        "python": [
+          "def contains(nums, target):",
+          "    if not nums:",
+          "        return False",
+          "    mid = len(nums) // 2",
+          "    if nums[mid] == target:",
+          "        return True",
+          "    if nums[mid] < target:",
+          "        return contains(nums[mid + 1:], target)",
+          "    return contains(nums[:mid], target)"
+        ],
+        "csharp": [
+          "bool Contains(int[] nums, int target)",
+          "{",
+          "    if (nums.Length == 0) return false;",
+          "    int mid = nums.Length / 2;",
+          "    if (nums[mid] == target) return true;",
+          "    if (nums[mid] < target)",
+          "        return Contains(nums[(mid + 1)..], target);",
+          "    return Contains(nums[..mid], target);",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(log n)", "O(n)", "O(n log n)", "O(log² n)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "explain": "遞迴確實只有 log n 層，但每一層的切片都會「複製」一半的陣列：n/2 + n/4 + n/8 + … ≈ n，所以時間是 O(n)，切片成本反而主導了。\n\n空間：每一層的切片在遞迴返回前都還活著，n/2 + n/4 + … ≈ n，再加上 O(log n) 的呼叫堆疊，總共 O(n)。\n\n改成傳 lo、hi 索引而不是切片，就回到 O(log n) 時間；空間是 O(log n)（遞迴）或 O(1)（迴圈）。"
+    },
+    {
+      "id": "binary-search-006",
+      "topic": "binary-search",
+      "title": "對「答案」做二分搜",
+      "context": "n = len(piles)，M = max(piles)",
+      "code": {
+        "python": [
+          "def min_speed(piles, hours):",
+          "    lo, hi = 1, max(piles)",
+          "    while lo < hi:",
+          "        mid = (lo + hi) // 2",
+          "        needed = sum((p + mid - 1) // mid for p in piles)",
+          "        if needed <= hours:",
+          "            hi = mid",
+          "        else:",
+          "            lo = mid + 1",
+          "    return lo"
+        ],
+        "csharp": [
+          "int MinSpeed(int[] piles, int hours)",
+          "{",
+          "    int lo = 1, hi = piles.Max();",
+          "    while (lo < hi)",
+          "    {",
+          "        int mid = lo + (hi - lo) / 2;",
+          "        long needed = piles.Sum(p => ((long)p + mid - 1) / mid);",
+          "        if (needed <= hours) hi = mid;",
+          "        else lo = mid + 1;",
+          "    }",
+          "    return lo;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log M)", "choices": ["O(n log n)", "O(n log M)", "O(n·M)", "O(log M)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log M)", "O(M)"] },
+      "explain": "二分搜的對象不是陣列，而是「速度」的範圍 1 到 M，所以迴圈跑 log M 圈。每一圈都要掃過所有 piles 算出需要的時數，O(n)。合計 O(n log M)。\n\n`max(piles)` 一開始 O(n)，被蓋過。Python 的 generator 和 C# 的 LINQ Sum 都是邊算邊加，不會建立暫存陣列，空間 O(1)。\n\n重點：log 裡面放的是「被二分的那個範圍」的大小，不一定是 n。"
+    },
+    {
+      "id": "binary-search-007",
+      "topic": "binary-search",
+      "title": "把矩陣攤平來二分搜",
+      "context": "矩陣 m 列 n 行，攤平成一維後是排序好的",
+      "code": {
+        "python": [
+          "def search_matrix(matrix, target):",
+          "    rows, cols = len(matrix), len(matrix[0])",
+          "    lo, hi = 0, rows * cols - 1",
+          "    while lo <= hi:",
+          "        mid = (lo + hi) // 2",
+          "        value = matrix[mid // cols][mid % cols]",
+          "        if value == target:",
+          "            return True",
+          "        if value < target:",
+          "            lo = mid + 1",
+          "        else:",
+          "            hi = mid - 1",
+          "    return False"
+        ],
+        "csharp": [
+          "bool SearchMatrix(int[][] matrix, int target)",
+          "{",
+          "    int rows = matrix.Length, cols = matrix[0].Length;",
+          "    int lo = 0, hi = rows * cols - 1;",
+          "    while (lo <= hi)",
+          "    {",
+          "        int mid = lo + (hi - lo) / 2;",
+          "        int value = matrix[mid / cols][mid % cols];",
+          "        if (value == target) return true;",
+          "        if (value < target) lo = mid + 1;",
+          "        else hi = mid - 1;",
+          "    }",
+          "    return false;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(log(m·n))", "choices": ["O(log(m·n))", "O(m log n)", "O(m + n)", "O(m·n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(m)", "O(log(m·n))", "O(m·n)"] },
+      "explain": "把 m·n 個格子當成一條排序好的陣列，用 `mid // cols`、`mid % cols` 換算回座標，不需要真的攤平。對 m·n 個元素二分搜 → O(log(m·n))，也等於 O(log m + log n)。\n\nO(m log n) 是「每一列各做一次二分搜」的寫法；O(m + n) 是從右上角開始走的寫法（適用於每列、每行各自排序但整體不連續的矩陣）。"
+    },
+    {
+      "id": "linked-list-001",
+      "topic": "linked-list",
+      "title": "迴圈反轉串列",
+      "context": "n = 串列長度；ListNode 有 val、next",
+      "code": {
+        "python": [
+          "def reverse(head):",
+          "    prev = None",
+          "    curr = head",
+          "    while curr:",
+          "        nxt = curr.next",
+          "        curr.next = prev",
+          "        prev = curr",
+          "        curr = nxt",
+          "    return prev"
+        ],
+        "csharp": [
+          "ListNode Reverse(ListNode head)",
+          "{",
+          "    ListNode prev = null;",
+          "    var curr = head;",
+          "    while (curr != null)",
+          "    {",
+          "        var nxt = curr.next;",
+          "        curr.next = prev;",
+          "        prev = curr;",
+          "        curr = nxt;",
+          "    }",
+          "    return prev;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "每個節點走過一次、改一次指標，O(n)。只用 prev、curr、nxt 三個變數，沒有建立新節點，空間 O(1)。\n\n下一題的遞迴版本時間一樣，但空間不一樣。"
+    },
+    {
+      "id": "linked-list-002",
+      "topic": "linked-list",
+      "title": "遞迴反轉串列",
+      "context": "n = 串列長度；ListNode 有 val、next",
+      "code": {
+        "python": [
+          "def reverse(head):",
+          "    if head is None or head.next is None:",
+          "        return head",
+          "    new_head = reverse(head.next)",
+          "    head.next.next = head",
+          "    head.next = None",
+          "    return new_head"
+        ],
+        "csharp": [
+          "ListNode Reverse(ListNode head)",
+          "{",
+          "    if (head == null || head.next == null)",
+          "        return head;",
+          "    var newHead = Reverse(head.next);",
+          "    head.next.next = head;",
+          "    head.next = null;",
+          "    return newHead;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "explain": "時間跟迴圈版一樣 O(n)。\n\n雖然沒有建新節點，但遞迴會一路呼叫到串列尾端，深度等於 n，每一層呼叫都在呼叫堆疊上佔一格，所以空間是 O(n)。\n\n實務上 n 很大時，Python 會撞到遞迴上限（預設約 1000 層），C# 可能 StackOverflow。算空間時別忘了呼叫堆疊。"
+    },
+    {
+      "id": "linked-list-003",
+      "topic": "linked-list",
+      "title": "快慢指標找中點",
+      "context": "n = 串列長度",
+      "code": {
+        "python": [
+          "def middle(head):",
+          "    slow = fast = head",
+          "    while fast and fast.next:",
+          "        slow = slow.next",
+          "        fast = fast.next.next",
+          "    return slow"
+        ],
+        "csharp": [
+          "ListNode Middle(ListNode head)",
+          "{",
+          "    ListNode slow = head, fast = head;",
+          "    while (fast != null && fast.next != null)",
+          "    {",
+          "        slow = slow.next;",
+          "        fast = fast.next.next;",
+          "    }",
+          "    return slow;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(n²)", "O(1)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(√n)"] },
+      "explain": "fast 每圈走兩步，走到底約 n/2 圈。「每圈走兩步」只是常數倍，不是除以 2 的那種 log，仍然是 O(n)。\n\n只用兩個指標，空間 O(1)。\n\n對照：log n 來自「問題規模每圈除以常數」，不是「每圈多走幾步」。"
+    },
+    {
+      "id": "linked-list-004",
+      "topic": "linked-list",
+      "title": "一條一條合併 k 條串列",
+      "context": "共 k 條已排序串列，每條長度 n；merge_two 是一般的迴圈版合併，成本 O(len(a) + len(b))、額外空間 O(1)",
+      "code": {
+        "python": [
+          "def merge_all(lists):",
+          "    result = None",
+          "    for head in lists:",
+          "        result = merge_two(result, head)",
+          "    return result"
+        ],
+        "csharp": [
+          "ListNode MergeAll(List<ListNode> lists)",
+          "{",
+          "    ListNode result = null;",
+          "    foreach (var head in lists)",
+          "        result = MergeTwo(result, head);",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(k²·n)", "choices": ["O(k·n)", "O(k·n·log k)", "O(k²·n)", "O(n log k)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(k)", "O(n)", "O(k·n)"] },
+      "explain": "第 i 次合併時，result 已經累積了 (i−1)·n 個節點，再加上新的 n 個，成本約 i·n。i 從 1 加到 k：n·(1 + 2 + … + k) ≈ n·k²/2 → O(k²·n)。\n\nmerge_two 只是重接指標，空間 O(1)。\n\n改進：用 min-heap 同時比 k 條串列的頭，或像 merge sort 一樣兩兩配對合併，都能降到 O(k·n·log k)。"
+    },
+    {
+      "id": "trees-001",
+      "topic": "trees",
+      "title": "遞迴求樹高",
+      "context": "n = 節點數，h = 樹高",
+      "code": {
+        "python": [
+          "def max_depth(root):",
+          "    if root is None:",
+          "        return 0",
+          "    return 1 + max(max_depth(root.left), max_depth(root.right))"
+        ],
+        "csharp": [
+          "int MaxDepth(TreeNode root)",
+          "{",
+          "    if (root == null) return 0;",
+          "    return 1 + Math.Max(MaxDepth(root.left), MaxDepth(root.right));",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(n log n)", "O(h)"] },
+      "space": { "answer": "O(h)", "choices": ["O(1)", "O(h)", "O(n log n)", "O(n²)"] },
+      "explain": "每個節點拜訪一次，O(n)。\n\n空間是遞迴的深度，也就是樹高 h。平衡樹 h ≈ log n；退化成一條鏈的樹 h = n。所以面試時說「O(h)，最壞 O(n)、平衡時 O(log n)」最完整。"
+    },
+    {
+      "id": "trees-002",
+      "topic": "trees",
+      "title": "在二元搜尋樹找值",
+      "context": "n = 節點數，h = 樹高；這棵 BST 不保證平衡",
+      "code": {
+        "python": [
+          "def bst_contains(root, target):",
+          "    node = root",
+          "    while node:",
+          "        if node.val == target:",
+          "            return True",
+          "        node = node.left if target < node.val else node.right",
+          "    return False"
+        ],
+        "csharp": [
+          "bool BstContains(TreeNode root, int target)",
+          "{",
+          "    var node = root;",
+          "    while (node != null)",
+          "    {",
+          "        if (node.val == target) return true;",
+          "        node = target < node.val ? node.left : node.right;",
+          "    }",
+          "    return false;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(h)", "choices": ["O(1)", "O(log n)", "O(h)", "O(n log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(h)", "O(log n)", "O(n)"] },
+      "explain": "每一圈往下走一層，最多走 h 層 → O(h)。\n\n為什麼不是 O(log n)？因為一般的 BST 不保證平衡。依序插入 1、2、3、…、n 會變成一條鏈，h = n。只有 AVL、紅黑樹這類自平衡樹才保證 h = O(log n)。\n\n迴圈版只用一個指標，空間 O(1)。"
+    },
+    {
+      "id": "trees-003",
+      "topic": "trees",
+      "title": "檢查是否為另一棵樹的子樹",
+      "context": "m = root 的節點數，n = sub 的節點數",
+      "code": {
+        "python": [
+          "def is_subtree(root, sub):",
+          "    if root is None:",
+          "        return sub is None",
+          "    if same_tree(root, sub):",
+          "        return True",
+          "    return is_subtree(root.left, sub) or is_subtree(root.right, sub)",
+          "",
+          "def same_tree(a, b):",
+          "    if a is None or b is None:",
+          "        return a is b",
+          "    return (a.val == b.val",
+          "            and same_tree(a.left, b.left)",
+          "            and same_tree(a.right, b.right))"
+        ],
+        "csharp": [
+          "bool IsSubtree(TreeNode root, TreeNode sub)",
+          "{",
+          "    if (root == null) return sub == null;",
+          "    if (SameTree(root, sub)) return true;",
+          "    return IsSubtree(root.left, sub) || IsSubtree(root.right, sub);",
+          "}",
+          "",
+          "bool SameTree(TreeNode a, TreeNode b)",
+          "{",
+          "    if (a == null || b == null) return a == b;",
+          "    return a.val == b.val",
+          "        && SameTree(a.left, b.left)",
+          "        && SameTree(a.right, b.right);",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(m·n)", "choices": ["O(m + n)", "O(m·n)", "O(m log n)", "O(m²)"] },
+      "explain": "is_subtree 會走遍 root 的 m 個節點，每個節點都呼叫一次 same_tree，最多比較 n 個節點才發現不同。最壞 O(m·n)。\n\n最壞例子：所有節點的值都一樣，sub 只在最後一個葉子跟 root 的子樹不同，每次 same_tree 都要比到快結束才失敗。\n\n（這題不問空間：遞迴深度取決於兩棵樹的高度。）\n\n進階：把兩棵樹序列化成字串，再用 KMP 之類的字串比對，可以做到 O(m + n)。"
+    },
+    {
+      "id": "trees-004",
+      "topic": "trees",
+      "title": "逐層加總（BFS）",
+      "context": "n = 節點數",
+      "code": {
+        "python": [
+          "from collections import deque",
+          "",
+          "def level_sums(root):",
+          "    if root is None:",
+          "        return []",
+          "    result = []",
+          "    queue = deque([root])",
+          "    while queue:",
+          "        total = 0",
+          "        for _ in range(len(queue)):",
+          "            node = queue.popleft()",
+          "            total += node.val",
+          "            if node.left:",
+          "                queue.append(node.left)",
+          "            if node.right:",
+          "                queue.append(node.right)",
+          "        result.append(total)",
+          "    return result"
+        ],
+        "csharp": [
+          "List<long> LevelSums(TreeNode root)",
+          "{",
+          "    var result = new List<long>();",
+          "    if (root == null) return result;",
+          "    var queue = new Queue<TreeNode>();",
+          "    queue.Enqueue(root);",
+          "    while (queue.Count > 0)",
+          "    {",
+          "        long total = 0;",
+          "        int size = queue.Count;",
+          "        for (int i = 0; i < size; i++)",
+          "        {",
+          "            var node = queue.Dequeue();",
+          "            total += node.val;",
+          "            if (node.left != null) queue.Enqueue(node.left);",
+          "            if (node.right != null) queue.Enqueue(node.right);",
+          "        }",
+          "        result.Add(total);",
+          "    }",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(h)"] },
+      "explain": "while 包 for 看起來是兩層，但每個節點只會進 queue 一次、出 queue 一次，總共 O(n)。\n\n（這題不問空間：queue 最多同時放「最寬那一層」的節點數。完全二元樹的最底層約 n/2 個，所以最壞 O(n)；退化成一條鏈時只有 O(1)。）"
+    },
+    {
+      "id": "tries-001",
+      "topic": "tries",
+      "title": "把一個字插入 Trie",
+      "context": "L = len(word)；trie 裡已經有很多字",
+      "code": {
+        "python": [
+          "class TrieNode:",
+          "    def __init__(self):",
+          "        self.children = {}",
+          "        self.is_end = False",
+          "",
+          "def insert(root, word):",
+          "    node = root",
+          "    for ch in word:",
+          "        if ch not in node.children:",
+          "            node.children[ch] = TrieNode()",
+          "        node = node.children[ch]",
+          "    node.is_end = True"
+        ],
+        "csharp": [
+          "class TrieNode",
+          "{",
+          "    public Dictionary<char, TrieNode> children = new Dictionary<char, TrieNode>();",
+          "    public bool isEnd;",
+          "}",
+          "",
+          "void Insert(TrieNode root, string word)",
+          "{",
+          "    var node = root;",
+          "    foreach (char ch in word)",
+          "    {",
+          "        if (!node.children.ContainsKey(ch))",
+          "            node.children[ch] = new TrieNode();",
+          "        node = node.children[ch];",
+          "    }",
+          "    node.isEnd = true;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(L)", "choices": ["O(1)", "O(L)", "O(L²)", "O(L log L)"] },
+      "space": { "answer": "O(L)", "choices": ["O(1)", "O(L)", "O(L²)", "O(log L)"] },
+      "explain": "一個字元往下走一層，L 個字元 L 步，每步的 dict 查詢平均 O(1)，合計 O(L)。跟 trie 裡已經存了多少字無關，這正是 trie 的賣點。\n\n最壞情況是這個字跟現有的字完全沒有共同前綴，每個字元都要建一個新節點，空間 O(L)。"
+    },
+    {
+      "id": "tries-002",
+      "topic": "tries",
+      "title": "用 Trie 數前綴",
+      "context": "p = len(prefix)；每個節點的 count 記錄有幾個字經過它",
+      "code": {
+        "python": [
+          "def count_prefix(root, prefix):",
+          "    node = root",
+          "    for ch in prefix:",
+          "        if ch not in node.children:",
+          "            return 0",
+          "        node = node.children[ch]",
+          "    return node.count"
+        ],
+        "csharp": [
+          "int CountPrefix(CountingTrieNode root, string prefix)",
+          "{",
+          "    var node = root;",
+          "    foreach (char ch in prefix)",
+          "    {",
+          "        if (!node.children.TryGetValue(ch, out var next))",
+          "            return 0;",
+          "        node = next;",
+          "    }",
+          "    return node.count;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(p)", "choices": ["O(p)", "O(n·p)", "O(n)", "O(p log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(p)", "O(n)", "O(n·p)"] },
+      "explain": "沿著 prefix 往下走 p 層就停，答案已經存在節點的 count 裡，不用往下數。O(p)，只用一個指標，空間 O(1)。\n\n如果節點沒有存 count，就要從那個節點 DFS 往下數有幾個 is_end，成本會變成那棵子樹的大小。把資訊預先存在節點上，是 trie 題常見的技巧。"
+    },
+    {
+      "id": "tries-003",
+      "topic": "tries",
+      "title": "不用 Trie，直接 startswith",
+      "context": "n = len(words)，p = len(prefix)",
+      "code": {
+        "python": [
+          "def count_prefix(words, prefix):",
+          "    return sum(1 for w in words if w.startswith(prefix))"
+        ],
+        "csharp": [
+          "int CountPrefix(List<string> words, string prefix)",
+          "{",
+          "    return words.Count(w => w.StartsWith(prefix, StringComparison.Ordinal));",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n·p)", "choices": ["O(n)", "O(n·p)", "O(p)", "O(n log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(p)", "O(n·p)"] },
+      "explain": "每個字都要檢查一次，startswith 最多比對 p 個字元，n 個字 → O(n·p)。generator／LINQ 不會建立暫存清單，空間 O(1)。\n\n只查一次的話這樣就夠了。要查很多次時，先花「所有字的總長度」建一棵 trie，之後每次查詢只要 O(p)，這就是 trie 存在的理由。"
+    },
+    {
+      "id": "heap-001",
+      "topic": "heap",
+      "title": "大小為 k 的 min-heap 找第 k 大",
+      "context": "n = len(nums)，1 ≤ k ≤ n",
+      "code": {
+        "python": [
+          "import heapq",
+          "",
+          "def kth_largest(nums, k):",
+          "    heap = []",
+          "    for x in nums:",
+          "        heapq.heappush(heap, x)",
+          "        if len(heap) > k:",
+          "            heapq.heappop(heap)",
+          "    return heap[0]"
+        ],
+        "csharp": [
+          "int KthLargest(int[] nums, int k)",
+          "{",
+          "    var heap = new PriorityQueue<int, int>();",
+          "    foreach (var x in nums)",
+          "    {",
+          "        heap.Enqueue(x, x);",
+          "        if (heap.Count > k)",
+          "            heap.Dequeue();",
+          "    }",
+          "    return heap.Peek();",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log k)", "choices": ["O(n log n)", "O(n log k)", "O(k log n)", "O(n·k)"] },
+      "space": { "answer": "O(k)", "choices": ["O(1)", "O(k)", "O(n)", "O(log k)"] },
+      "explain": "heap 的大小始終不超過 k+1，所以每次 push／pop 是 O(log k)。做 n 次 → O(n log k)。\n\nheap 最多存 k+1 個元素，空間 O(k)。\n\n當 k 遠小於 n（例如 n = 一百萬、k = 10），log k 比 log n 小很多，這就是限制 heap 大小的好處。"
+    },
+    {
+      "id": "heap-002",
+      "topic": "heap",
+      "title": "heapify 後取出最小的 k 個",
+      "context": "n = len(nums)，1 ≤ k ≤ n",
+      "code": {
+        "python": [
+          "import heapq",
+          "",
+          "def smallest_k(nums, k):",
+          "    heap = list(nums)",
+          "    heapq.heapify(heap)",
+          "    return [heapq.heappop(heap) for _ in range(k)]"
+        ],
+        "csharp": [
+          "List<int> SmallestK(int[] nums, int k)",
+          "{",
+          "    // 用整批元素建構 PriorityQueue 時，內部會做 heapify",
+          "    var heap = new PriorityQueue<int, int>(nums.Select(x => (x, x)));",
+          "    var result = new List<int>();",
+          "    for (int i = 0; i < k; i++)",
+          "        result.Add(heap.Dequeue());",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n + k log n)", "choices": ["O(n log n)", "O(n + k log n)", "O(k log n)", "O(n·k)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(k)", "O(n)", "O(log n)"] },
+      "explain": "heapify 是由下往上調整，總成本是 O(n)，不是 O(n log n)。原因是大部分節點都在底層，往下沉的距離很短：一半的節點最多沉 0 層、四分之一沉 1 層……加總收斂到 O(n)。\n\n之後 k 次 pop，每次 O(log n)。合計 O(n + k log n)。\n\nheap 複製了全部 n 個元素，空間 O(n)。\n\n對照：一個一個 push 進空的 heap 是 O(n log n)。"
+    },
+    {
+      "id": "heap-003",
+      "topic": "heap",
+      "title": "反覆合併最小的兩個",
+      "context": "n = len(sizes)",
+      "code": {
+        "python": [
+          "import heapq",
+          "",
+          "def min_merge_cost(sizes):",
+          "    heap = list(sizes)",
+          "    heapq.heapify(heap)",
+          "    cost = 0",
+          "    while len(heap) > 1:",
+          "        a = heapq.heappop(heap)",
+          "        b = heapq.heappop(heap)",
+          "        cost += a + b",
+          "        heapq.heappush(heap, a + b)",
+          "    return cost"
+        ],
+        "csharp": [
+          "long MinMergeCost(int[] sizes)",
+          "{",
+          "    var heap = new PriorityQueue<long, long>();",
+          "    foreach (var s in sizes) heap.Enqueue(s, s);",
+          "    long cost = 0;",
+          "    while (heap.Count > 1)",
+          "    {",
+          "        long a = heap.Dequeue();",
+          "        long b = heap.Dequeue();",
+          "        cost += a + b;",
+          "        heap.Enqueue(a + b, a + b);",
+          "    }",
+          "    return cost;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "explain": "每圈拿出兩個、放回一個，heap 少一個元素，共 n − 1 圈。每圈兩次 pop、一次 push，各 O(log n) → O(n log n)。\n\nheap 存 n 個元素，空間 O(n)。\n\n（C# 版一個一個 Enqueue 建 heap 本身也是 O(n log n)，不影響總和。）"
+    },
+    {
+      "id": "backtracking-001",
+      "topic": "backtracking",
+      "title": "列出所有子集合",
+      "context": "n = len(nums)；空間不計回傳的 result",
+      "code": {
+        "python": [
+          "def subsets(nums):",
+          "    result = []",
+          "    current = []",
+          "",
+          "    def backtrack(i):",
+          "        if i == len(nums):",
+          "            result.append(current[:])",
+          "            return",
+          "        current.append(nums[i])",
+          "        backtrack(i + 1)",
+          "        current.pop()",
+          "        backtrack(i + 1)",
+          "",
+          "    backtrack(0)",
+          "    return result"
+        ],
+        "csharp": [
+          "List<List<int>> Subsets(int[] nums)",
+          "{",
+          "    var result = new List<List<int>>();",
+          "    var current = new List<int>();",
+          "",
+          "    void Backtrack(int i)",
+          "    {",
+          "        if (i == nums.Length)",
+          "        {",
+          "            result.Add(new List<int>(current));",
+          "            return;",
+          "        }",
+          "        current.Add(nums[i]);",
+          "        Backtrack(i + 1);",
+          "        current.RemoveAt(current.Count - 1);",
+          "        Backtrack(i + 1);",
+          "    }",
+          "",
+          "    Backtrack(0);",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n·2ⁿ)", "choices": ["O(2ⁿ)", "O(n·2ⁿ)", "O(n!)", "O(n²)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(2ⁿ)", "O(n·2ⁿ)"] },
+      "explain": "每個元素「選或不選」兩種，共 2ⁿ 個子集合，遞迴樹有 2ⁿ 個葉子。每到一個葉子就要把 current 複製一份（最長 n），所以是 O(n·2ⁿ)。只寫 O(2ⁿ) 會漏掉複製的成本。\n\n不計輸出的話，額外空間是遞迴深度 n 加上 current 最長 n → O(n)。"
+    },
+    {
+      "id": "backtracking-002",
+      "topic": "backtracking",
+      "title": "列出所有排列",
+      "context": "n = len(nums)；空間不計回傳的 result",
+      "code": {
+        "python": [
+          "def permutations(nums):",
+          "    result = []",
+          "    used = [False] * len(nums)",
+          "    current = []",
+          "",
+          "    def backtrack():",
+          "        if len(current) == len(nums):",
+          "            result.append(current[:])",
+          "            return",
+          "        for i in range(len(nums)):",
+          "            if not used[i]:",
+          "                used[i] = True",
+          "                current.append(nums[i])",
+          "                backtrack()",
+          "                current.pop()",
+          "                used[i] = False",
+          "",
+          "    backtrack()",
+          "    return result"
+        ],
+        "csharp": [
+          "List<List<int>> Permutations(int[] nums)",
+          "{",
+          "    var result = new List<List<int>>();",
+          "    var used = new bool[nums.Length];",
+          "    var current = new List<int>();",
+          "",
+          "    void Backtrack()",
+          "    {",
+          "        if (current.Count == nums.Length)",
+          "        {",
+          "            result.Add(new List<int>(current));",
+          "            return;",
+          "        }",
+          "        for (int i = 0; i < nums.Length; i++)",
+          "        {",
+          "            if (used[i]) continue;",
+          "            used[i] = true;",
+          "            current.Add(nums[i]);",
+          "            Backtrack();",
+          "            current.RemoveAt(current.Count - 1);",
+          "            used[i] = false;",
+          "        }",
+          "    }",
+          "",
+          "    Backtrack();",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n·n!)", "choices": ["O(2ⁿ)", "O(n·2ⁿ)", "O(n·n!)", "O(n³)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n!)", "O(n·n!)"] },
+      "explain": "共有 n! 種排列，每種在葉子複製一次 O(n) → O(n·n!)。中間節點的總數也不超過 e·n!，每個節點跑一次長度 n 的 for 迴圈，同樣是 O(n·n!) 等級。\n\n感受一下：n = 10 時 n! ≈ 360 萬，n = 12 已經超過 4.7 億，所以排列題的 n 通常很小。\n\n不計輸出，額外空間是 used、current 和遞迴深度，都是 O(n)。"
+    },
+    {
+      "id": "dp-1d-001",
+      "topic": "dp-1d",
+      "title": "沒有記憶化的費氏數列",
+      "context": "n ≥ 0",
+      "code": {
+        "python": [
+          "def fib(n):",
+          "    if n < 2:",
+          "        return n",
+          "    return fib(n - 1) + fib(n - 2)"
+        ],
+        "csharp": [
+          "long Fib(int n)",
+          "{",
+          "    if (n < 2) return n;",
+          "    return Fib(n - 1) + Fib(n - 2);",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(2ⁿ)", "choices": ["O(n)", "O(n²)", "O(2ⁿ)", "O(n log n)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(2ⁿ)", "O(log n)"] },
+      "explain": "每次呼叫分岔成兩個，遞迴樹的節點數大約翻倍成長，O(2ⁿ)。更精確是 O(φⁿ)，φ ≈ 1.618，但面試一般寫 O(2ⁿ)。同一個 fib(k) 被重複算了非常多次。\n\n空間不是 2ⁿ：遞迴是深度優先，同一時間只有一條路徑在呼叫堆疊上，最深 n 層 → O(n)。\n\n加上記憶化（下一題）就降到 O(n)。"
+    },
+    {
+      "id": "dp-1d-002",
+      "topic": "dp-1d",
+      "title": "記憶化的費氏數列",
+      "context": "第一次呼叫是 fib(n, {})",
+      "code": {
+        "python": [
+          "def fib(n, memo):",
+          "    if n < 2:",
+          "        return n",
+          "    if n in memo:",
+          "        return memo[n]",
+          "    memo[n] = fib(n - 1, memo) + fib(n - 2, memo)",
+          "    return memo[n]"
+        ],
+        "csharp": [
+          "long Fib(int n, Dictionary<int, long> memo)",
+          "{",
+          "    if (n < 2) return n;",
+          "    if (memo.TryGetValue(n, out var cached)) return cached;",
+          "    long value = Fib(n - 1, memo) + Fib(n - 2, memo);",
+          "    memo[n] = value;",
+          "    return value;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(2ⁿ)", "O(n²)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "explain": "每個 k（2 到 n）只會真正計算一次，之後都是查表 O(1)，所以是 O(n)。\n\nmemo 存 n 個值，遞迴深度也是 n，空間 O(n)。\n\nDP 時間複雜度的通用算法：「狀態數 × 每個狀態的轉移成本」。這裡是 n 個狀態 × O(1)。"
+    },
+    {
+      "id": "dp-1d-003",
+      "topic": "dp-1d",
+      "title": "只留兩個變數的走樓梯",
+      "context": "n ≥ 0；把加法視為 O(1)",
+      "code": {
+        "python": [
+          "def ways(n):",
+          "    a, b = 1, 1",
+          "    for _ in range(n):",
+          "        a, b = b, a + b",
+          "    return a"
+        ],
+        "csharp": [
+          "long Ways(int n)",
+          "{",
+          "    long a = 1, b = 1;",
+          "    for (int i = 0; i < n; i++)",
+          "    {",
+          "        (a, b) = (b, a + b);",
+          "    }",
+          "    return a;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(2ⁿ)", "O(n²)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "迴圈 n 圈，每圈 O(1)，O(n)。\n\n每一步只依賴前兩步，所以不用整個 dp 陣列，兩個變數就夠，空間 O(1)。這叫「滾動陣列」或空間壓縮。"
+    },
+    {
+      "id": "dp-1d-004",
+      "topic": "dp-1d",
+      "title": "最長遞增子序列（基本 DP）",
+      "context": "n = len(nums)",
+      "code": {
+        "python": [
+          "def longest_increasing(nums):",
+          "    if not nums:",
+          "        return 0",
+          "    dp = [1] * len(nums)",
+          "    for i in range(len(nums)):",
+          "        for j in range(i):",
+          "            if nums[j] < nums[i]:",
+          "                dp[i] = max(dp[i], dp[j] + 1)",
+          "    return max(dp)"
+        ],
+        "csharp": [
+          "int LongestIncreasing(int[] nums)",
+          "{",
+          "    if (nums.Length == 0) return 0;",
+          "    var dp = Enumerable.Repeat(1, nums.Length).ToArray();",
+          "    for (int i = 0; i < nums.Length; i++)",
+          "    {",
+          "        for (int j = 0; j < i; j++)",
+          "        {",
+          "            if (nums[j] < nums[i])",
+          "                dp[i] = Math.Max(dp[i], dp[j] + 1);",
+          "        }",
+          "    }",
+          "    return dp.Max();",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "explain": "n 個狀態，每個狀態要回頭看前面所有 j，轉移成本 O(n)。狀態數 × 轉移成本 = O(n²)。\n\ndp 陣列 n 格，空間 O(n)。\n\n進階：維護「長度為 k 的遞增子序列的最小結尾」陣列，配合二分搜，可以做到 O(n log n)。"
+    },
+    {
+      "id": "dp-1d-005",
+      "topic": "dp-1d",
+      "title": "字串切字的 DP（注意切片）",
+      "context": "n = len(s)；問最壞情況，例如 s = \"aaaa…a\"、words = [\"a\"]",
+      "code": {
+        "python": [
+          "def can_split(s, words):",
+          "    word_set = set(words)",
+          "    n = len(s)",
+          "    dp = [False] * (n + 1)",
+          "    dp[0] = True",
+          "    for i in range(1, n + 1):",
+          "        for j in range(i):",
+          "            if dp[j] and s[j:i] in word_set:",
+          "                dp[i] = True",
+          "                break",
+          "    return dp[n]"
+        ],
+        "csharp": [
+          "bool CanSplit(string s, List<string> words)",
+          "{",
+          "    var wordSet = new HashSet<string>(words);",
+          "    int n = s.Length;",
+          "    var dp = new bool[n + 1];",
+          "    dp[0] = true;",
+          "    for (int i = 1; i <= n; i++)",
+          "    {",
+          "        for (int j = 0; j < i; j++)",
+          "        {",
+          "            if (dp[j] && wordSet.Contains(s.Substring(j, i - j)))",
+          "            {",
+          "                dp[i] = true;",
+          "                break;",
+          "            }",
+          "        }",
+          "    }",
+          "    return dp[n];",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n³)", "choices": ["O(n)", "O(n²)", "O(n³)", "O(2ⁿ)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(n³)"] },
+      "explain": "兩層迴圈是 O(n²) 組 (j, i)，但每一組都要切出長度 i − j 的子字串並算 hash，這本身是 O(n)。所以最壞是 O(n³)。\n\n最壞例子：s 全是 a、字典只有 \"a\"。每個 dp[j] 都是 True，對每個 i，j 從 0 開始試，要切 s[0:i]、s[1:i]……一直到長度 1 才命中，每個 i 花 O(i²)。\n\n空間：dp 陣列 n+1 格，加上同一時間只存在一個暫時子字串，O(n)。\n\n改進：j 只試「i 減掉字典裡出現過的單字長度」，或限制子字串長度不超過最長單字。"
+    },
+    {
+      "id": "dp-2d-001",
+      "topic": "dp-2d",
+      "title": "格子路徑數（完整表格）",
+      "context": "m 列 n 行，只能往右或往下",
+      "code": {
+        "python": [
+          "def grid_paths(m, n):",
+          "    dp = [[1] * n for _ in range(m)]",
+          "    for r in range(1, m):",
+          "        for c in range(1, n):",
+          "            dp[r][c] = dp[r - 1][c] + dp[r][c - 1]",
+          "    return dp[m - 1][n - 1]"
+        ],
+        "csharp": [
+          "long GridPaths(int m, int n)",
+          "{",
+          "    var dp = new long[m, n];",
+          "    for (int r = 0; r < m; r++)",
+          "    {",
+          "        for (int c = 0; c < n; c++)",
+          "        {",
+          "            if (r == 0 || c == 0) dp[r, c] = 1;",
+          "            else dp[r, c] = dp[r - 1, c] + dp[r, c - 1];",
+          "        }",
+          "    }",
+          "    return dp[m - 1, n - 1];",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(m·n)", "choices": ["O(m + n)", "O(m·n)", "O(2^(m+n))", "O(m·n·log n)"] },
+      "space": { "answer": "O(m·n)", "choices": ["O(1)", "O(n)", "O(m·n)", "O(m + n)"] },
+      "explain": "m·n 個狀態，每個狀態 O(1) 轉移 → O(m·n)。dp 表格 m·n 格 → 空間 O(m·n)。\n\n每一列只依賴上一列，所以可以壓成一維陣列，空間降到 O(n)，見下一題的做法。\n\nO(2^(m+n)) 是不做 DP、直接遞迴列舉所有路徑的成本。"
+    },
+    {
+      "id": "dp-2d-002",
+      "topic": "dp-2d",
+      "title": "最長共同子序列（滾動兩列）",
+      "context": "m = len(a)，n = len(b)",
+      "code": {
+        "python": [
+          "def lcs_length(a, b):",
+          "    prev = [0] * (len(b) + 1)",
+          "    for i in range(1, len(a) + 1):",
+          "        curr = [0] * (len(b) + 1)",
+          "        for j in range(1, len(b) + 1):",
+          "            if a[i - 1] == b[j - 1]:",
+          "                curr[j] = prev[j - 1] + 1",
+          "            else:",
+          "                curr[j] = max(prev[j], curr[j - 1])",
+          "        prev = curr",
+          "    return prev[len(b)]"
+        ],
+        "csharp": [
+          "int LcsLength(string a, string b)",
+          "{",
+          "    var prev = new int[b.Length + 1];",
+          "    for (int i = 1; i <= a.Length; i++)",
+          "    {",
+          "        var curr = new int[b.Length + 1];",
+          "        for (int j = 1; j <= b.Length; j++)",
+          "        {",
+          "            if (a[i - 1] == b[j - 1]) curr[j] = prev[j - 1] + 1;",
+          "            else curr[j] = Math.Max(prev[j], curr[j - 1]);",
+          "        }",
+          "        prev = curr;",
+          "    }",
+          "    return prev[b.Length];",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(m·n)", "choices": ["O(m + n)", "O(m·n)", "O(m·n·log n)", "O(2^m)"] },
+      "space": { "answer": "O(n)", "choices": ["O(m·n)", "O(n)", "O(m)", "O(1)"] },
+      "explain": "狀態還是 m·n 個，每個 O(1)，時間 O(m·n)。\n\n第 i 列只用到第 i−1 列，所以只留 prev 和 curr 兩列，每列 n+1 格。舊的 curr 被丟掉後會回收，空間 O(n)。\n\n小技巧：讓比較短的字串當 b，空間就是 O(min(m, n))。"
+    },
+    {
+      "id": "graphs-001",
+      "topic": "graphs",
+      "title": "DFS 數連通塊",
+      "context": "V = n（節點數），E = len(edges)，無向圖",
+      "code": {
+        "python": [
+          "def count_components(n, edges):",
+          "    graph = [[] for _ in range(n)]",
+          "    for u, v in edges:",
+          "        graph[u].append(v)",
+          "        graph[v].append(u)",
+          "    seen = [False] * n",
+          "",
+          "    def dfs(u):",
+          "        seen[u] = True",
+          "        for v in graph[u]:",
+          "            if not seen[v]:",
+          "                dfs(v)",
+          "",
+          "    count = 0",
+          "    for u in range(n):",
+          "        if not seen[u]:",
+          "            dfs(u)",
+          "            count += 1",
+          "    return count"
+        ],
+        "csharp": [
+          "int CountComponents(int n, int[][] edges)",
+          "{",
+          "    var graph = new List<int>[n];",
+          "    for (int i = 0; i < n; i++) graph[i] = new List<int>();",
+          "    foreach (var e in edges)",
+          "    {",
+          "        graph[e[0]].Add(e[1]);",
+          "        graph[e[1]].Add(e[0]);",
+          "    }",
+          "    var seen = new bool[n];",
+          "",
+          "    void Dfs(int u)",
+          "    {",
+          "        seen[u] = true;",
+          "        foreach (var v in graph[u])",
+          "            if (!seen[v]) Dfs(v);",
+          "    }",
+          "",
+          "    int count = 0;",
+          "    for (int u = 0; u < n; u++)",
+          "    {",
+          "        if (!seen[u])",
+          "        {",
+          "            Dfs(u);",
+          "            count++;",
+          "        }",
+          "    }",
+          "    return count;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(V + E)", "choices": ["O(V + E)", "O(V·E)", "O(V²)", "O(E log V)"] },
+      "space": { "answer": "O(V + E)", "choices": ["O(V)", "O(V + E)", "O(V²)", "O(1)"] },
+      "explain": "建圖 O(V + E)。DFS 每個節點只會被標記、展開一次，展開時走過它的鄰居；所有鄰居清單加起來是 2E。合計 O(V + E)。\n\n外層 for 裡呼叫 dfs 不會讓它變成 O(V²)，因為已經 seen 的節點不會再展開。\n\n鄰接串列存 V 個清單、共 2E 個項目，加上 seen 和遞迴深度最多 V → O(V + E)。"
+    },
+    {
+      "id": "graphs-002",
+      "topic": "graphs",
+      "title": "DFS 數島嶼",
+      "context": "grid 為 m 列 n 行，'1' 是陸地",
+      "code": {
+        "python": [
+          "def count_islands(grid):",
+          "    rows, cols = len(grid), len(grid[0])",
+          "",
+          "    def sink(r, c):",
+          "        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] != '1':",
+          "            return",
+          "        grid[r][c] = '0'",
+          "        sink(r + 1, c)",
+          "        sink(r - 1, c)",
+          "        sink(r, c + 1)",
+          "        sink(r, c - 1)",
+          "",
+          "    count = 0",
+          "    for r in range(rows):",
+          "        for c in range(cols):",
+          "            if grid[r][c] == '1':",
+          "                sink(r, c)",
+          "                count += 1",
+          "    return count"
+        ],
+        "csharp": [
+          "int CountIslands(char[][] grid)",
+          "{",
+          "    int rows = grid.Length, cols = grid[0].Length;",
+          "",
+          "    void Sink(int r, int c)",
+          "    {",
+          "        if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] != '1')",
+          "            return;",
+          "        grid[r][c] = '0';",
+          "        Sink(r + 1, c);",
+          "        Sink(r - 1, c);",
+          "        Sink(r, c + 1);",
+          "        Sink(r, c - 1);",
+          "    }",
+          "",
+          "    int count = 0;",
+          "    for (int r = 0; r < rows; r++)",
+          "        for (int c = 0; c < cols; c++)",
+          "            if (grid[r][c] == '1')",
+          "            {",
+          "                Sink(r, c);",
+          "                count++;",
+          "            }",
+          "    return count;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(m·n)", "choices": ["O(m·n)", "O((m·n)²)", "O(m + n)", "O(m·n·log(m·n))"] },
+      "space": { "answer": "O(m·n)", "choices": ["O(1)", "O(m + n)", "O(m·n)", "O(min(m, n))"] },
+      "explain": "雙層迴圈裡再呼叫 DFS，看起來像 O((m·n)²)。但每一格陸地最多被「淹掉」一次，淹掉後就變成 '0'，不會再展開；每格最多被 4 個鄰居檢查一次。全部加起來 O(m·n)。\n\n空間來自遞迴深度。最壞情況是整片都是陸地，DFS 會像蛇一樣走遍所有格子，深度可達 m·n → O(m·n)。改成 BFS 的話，queue 的大小是 O(min(m, n)) 等級。"
+    },
+    {
+      "id": "graphs-003",
+      "topic": "graphs",
+      "title": "Kahn 拓撲排序",
+      "context": "V = n（節點數），E = len(prereqs)",
+      "code": {
+        "python": [
+          "from collections import deque",
+          "",
+          "def topo_order(n, prereqs):",
+          "    graph = [[] for _ in range(n)]",
+          "    indegree = [0] * n",
+          "    for after, before in prereqs:",
+          "        graph[before].append(after)",
+          "        indegree[after] += 1",
+          "    queue = deque(i for i in range(n) if indegree[i] == 0)",
+          "    order = []",
+          "    while queue:",
+          "        u = queue.popleft()",
+          "        order.append(u)",
+          "        for v in graph[u]:",
+          "            indegree[v] -= 1",
+          "            if indegree[v] == 0:",
+          "                queue.append(v)",
+          "    return order if len(order) == n else []"
+        ],
+        "csharp": [
+          "List<int> TopoOrder(int n, int[][] prereqs)",
+          "{",
+          "    var graph = new List<int>[n];",
+          "    for (int i = 0; i < n; i++) graph[i] = new List<int>();",
+          "    var indegree = new int[n];",
+          "    foreach (var p in prereqs)",
+          "    {",
+          "        graph[p[1]].Add(p[0]);",
+          "        indegree[p[0]]++;",
+          "    }",
+          "    var queue = new Queue<int>();",
+          "    for (int i = 0; i < n; i++)",
+          "        if (indegree[i] == 0) queue.Enqueue(i);",
+          "    var order = new List<int>();",
+          "    while (queue.Count > 0)",
+          "    {",
+          "        int u = queue.Dequeue();",
+          "        order.Add(u);",
+          "        foreach (var v in graph[u])",
+          "            if (--indegree[v] == 0) queue.Enqueue(v);",
+          "    }",
+          "    return order.Count == n ? order : new List<int>();",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(V + E)", "choices": ["O(V + E)", "O(V·E)", "O(V²)", "O(V log V + E)"] },
+      "space": { "answer": "O(V + E)", "choices": ["O(V)", "O(E)", "O(V + E)", "O(V²)"] },
+      "explain": "建圖 O(V + E)。每個節點最多進出 queue 一次，出 queue 時走過它所有的出邊，所有出邊加起來 E 條。合計 O(V + E)。\n\n鄰接串列 O(V + E)，indegree、queue、order 都是 O(V) → 空間 O(V + E)。"
+    },
+    {
+      "id": "graphs-004",
+      "topic": "graphs",
+      "title": "BFS 但 visited 用 list",
+      "context": "V = 節點數，E = 邊數；連通無向圖，所以 E ≥ V − 1",
+      "code": {
+        "python": [
+          "from collections import deque",
+          "",
+          "def reachable(graph, start):",
+          "    # graph: dict，key 是節點，value 是鄰居 list",
+          "    seen = [start]",
+          "    queue = deque([start])",
+          "    while queue:",
+          "        u = queue.popleft()",
+          "        for v in graph[u]:",
+          "            if v not in seen:",
+          "                seen.append(v)",
+          "                queue.append(v)",
+          "    return seen"
+        ],
+        "csharp": [
+          "List<int> Reachable(Dictionary<int, List<int>> graph, int start)",
+          "{",
+          "    var seen = new List<int> { start };",
+          "    var queue = new Queue<int>();",
+          "    queue.Enqueue(start);",
+          "    while (queue.Count > 0)",
+          "    {",
+          "        int u = queue.Dequeue();",
+          "        foreach (var v in graph[u])",
+          "        {",
+          "            if (!seen.Contains(v))",
+          "            {",
+          "                seen.Add(v);",
+          "                queue.Enqueue(v);",
+          "            }",
+          "        }",
+          "    }",
+          "    return seen;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(V·E)", "choices": ["O(V + E)", "O(V·E)", "O(V log V)", "O(E log V)"] },
+      "space": { "answer": "O(V)", "choices": ["O(1)", "O(V)", "O(V·E)", "O(V²)"] },
+      "explain": "BFS 的骨架是 O(V + E)，但每次檢查鄰居都在 list 裡線性搜尋，seen 最多有 V 個元素，每次 O(V)。鄰居總共被檢查 2E 次 → O(V·E)。\n\n這就是陣列題 `in list` 陷阱的圖論版。seen 換成 set／HashSet，每次查詢變平均 O(1)，就回到 O(V + E)。\n\nseen 和 queue 最多 V 個，額外空間 O(V)。"
+    },
+    {
+      "id": "advanced-graphs-001",
+      "topic": "advanced-graphs",
+      "title": "用 heap 的 Dijkstra",
+      "context": "V = 節點數，E = 邊數，邊權非負；graph[u] 是 (v, w) 的 list",
+      "code": {
+        "python": [
+          "import heapq",
+          "",
+          "def shortest(graph, src):",
+          "    dist = {src: 0}",
+          "    heap = [(0, src)]",
+          "    while heap:",
+          "        d, u = heapq.heappop(heap)",
+          "        if d > dist[u]:",
+          "            continue",
+          "        for v, w in graph[u]:",
+          "            nd = d + w",
+          "            if v not in dist or nd < dist[v]:",
+          "                dist[v] = nd",
+          "                heapq.heappush(heap, (nd, v))",
+          "    return dist"
+        ],
+        "csharp": [
+          "Dictionary<int, long> Shortest(Dictionary<int, List<(int v, int w)>> graph, int src)",
+          "{",
+          "    var dist = new Dictionary<int, long> { [src] = 0 };",
+          "    var heap = new PriorityQueue<(long d, int u), long>();",
+          "    heap.Enqueue((0, src), 0);",
+          "    while (heap.Count > 0)",
+          "    {",
+          "        var (d, u) = heap.Dequeue();",
+          "        if (d > dist[u]) continue;",
+          "        foreach (var (v, w) in graph[u])",
+          "        {",
+          "            long nd = d + w;",
+          "            if (!dist.TryGetValue(v, out var old) || nd < old)",
+          "            {",
+          "                dist[v] = nd;",
+          "                heap.Enqueue((nd, v), nd);",
+          "            }",
+          "        }",
+          "    }",
+          "    return dist;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O((V + E) log V)", "choices": ["O(V + E)", "O((V + E) log V)", "O(V²)", "O(V·E)"] },
+      "space": { "answer": "O(V + E)", "choices": ["O(V)", "O(V + E)", "O(V²)", "O(log V)"] },
+      "explain": "每次成功放鬆一條邊才 push，所以 heap 裡最多 O(E) 個元素，每次 push／pop 是 O(log E)。因為 E ≤ V²，log E ≤ 2 log V，所以 log E 和 log V 同等級。總共 O((V + E) log V)，連通圖時常寫成 O(E log V)。\n\n`if d > dist[u]: continue` 是「延遲刪除」：同一個節點可能在 heap 裡有好幾筆舊紀錄，跳過過期的就好。\n\nheap 最多 O(E) 筆、dist 最多 V 筆 → O(V + E)。\n\nO(V²) 是不用 heap、每次掃整個陣列找最小值的版本，在稠密圖反而比較好。"
+    },
+    {
+      "id": "advanced-graphs-002",
+      "topic": "advanced-graphs",
+      "title": "Bellman-Ford",
+      "context": "V = n（節點數），E = len(edges)",
+      "code": {
+        "python": [
+          "def bellman_ford(n, edges, src):",
+          "    INF = float(\"inf\")",
+          "    dist = [INF] * n",
+          "    dist[src] = 0",
+          "    for _ in range(n - 1):",
+          "        for u, v, w in edges:",
+          "            if dist[u] + w < dist[v]:",
+          "                dist[v] = dist[u] + w",
+          "    return dist"
+        ],
+        "csharp": [
+          "long[] BellmanFord(int n, int[][] edges, int src)",
+          "{",
+          "    const long INF = long.MaxValue / 4;",
+          "    var dist = Enumerable.Repeat(INF, n).ToArray();",
+          "    dist[src] = 0;",
+          "    for (int round = 0; round < n - 1; round++)",
+          "    {",
+          "        foreach (var e in edges)",
+          "        {",
+          "            int u = e[0], v = e[1], w = e[2];",
+          "            if (dist[u] != INF && dist[u] + w < dist[v])",
+          "                dist[v] = dist[u] + w;",
+          "        }",
+          "    }",
+          "    return dist;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(V·E)", "choices": ["O(V + E)", "O(V·E)", "O(E log V)", "O(V²)"] },
+      "space": { "answer": "O(V)", "choices": ["O(1)", "O(V)", "O(E)", "O(V·E)"] },
+      "explain": "外層 V − 1 輪，每輪掃過全部 E 條邊 → O(V·E)。為什麼要 V − 1 輪？因為最短路徑最多經過 V − 1 條邊，每一輪至少能把正確距離往外推一條邊。\n\n只存 dist 陣列，空間 O(V)（edges 是輸入，不算額外空間）。\n\n比 Dijkstra 慢，但可以處理負權邊；第 V 輪如果還能放鬆，代表有負環。"
+    },
+    {
+      "id": "advanced-graphs-003",
+      "topic": "advanced-graphs",
+      "title": "Union-Find（路徑壓縮＋按秩合併）",
+      "context": "n 個元素，總共做 m 次 find／union；α 是反阿克曼函數",
+      "code": {
+        "python": [
+          "def find(parent, x):",
+          "    root = x",
+          "    while parent[root] != root:",
+          "        root = parent[root]",
+          "    while x != root:",
+          "        nxt = parent[x]",
+          "        parent[x] = root",
+          "        x = nxt",
+          "    return root",
+          "",
+          "def union(parent, rank, a, b):",
+          "    ra, rb = find(parent, a), find(parent, b)",
+          "    if ra == rb:",
+          "        return False",
+          "    if rank[ra] < rank[rb]:",
+          "        ra, rb = rb, ra",
+          "    parent[rb] = ra",
+          "    if rank[ra] == rank[rb]:",
+          "        rank[ra] += 1",
+          "    return True"
+        ],
+        "csharp": [
+          "int Find(int[] parent, int x)",
+          "{",
+          "    int root = x;",
+          "    while (parent[root] != root) root = parent[root];",
+          "    while (x != root)",
+          "    {",
+          "        int nxt = parent[x];",
+          "        parent[x] = root;",
+          "        x = nxt;",
+          "    }",
+          "    return root;",
+          "}",
+          "",
+          "bool Union(int[] parent, int[] rank, int a, int b)",
+          "{",
+          "    int ra = Find(parent, a), rb = Find(parent, b);",
+          "    if (ra == rb) return false;",
+          "    if (rank[ra] < rank[rb]) (ra, rb) = (rb, ra);",
+          "    parent[rb] = ra;",
+          "    if (rank[ra] == rank[rb]) rank[ra]++;",
+          "    return true;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(m·α(n))", "choices": ["O(m·α(n))", "O(m·n)", "O(m + n²)", "O(m·√n)"] },
+      "explain": "同時用了路徑壓縮和按秩合併，m 次操作的總成本是 O(m·α(n))。α(n) 長得極慢，在宇宙原子數那麼大的 n 之下都不超過 5，實務上當作常數，所以常說「攤提接近 O(1)」。\n\n只做按秩合併、不做路徑壓縮的話，樹高被限制在 O(log n)，每次 find 是 O(log n)。兩個都不做，最壞會退化成一條鏈，每次 O(n)。\n\n（這題不問空間：parent、rank 兩個陣列是 O(n)。）"
+    },
+    {
+      "id": "intervals-001",
+      "topic": "intervals",
+      "title": "合併重疊區間",
+      "context": "n = len(intervals)",
+      "code": {
+        "python": [
+          "def merge(intervals):",
+          "    intervals.sort(key=lambda iv: iv[0])",
+          "    merged = []",
+          "    for start, end in intervals:",
+          "        if merged and start <= merged[-1][1]:",
+          "            merged[-1][1] = max(merged[-1][1], end)",
+          "        else:",
+          "            merged.append([start, end])",
+          "    return merged"
+        ],
+        "csharp": [
+          "List<int[]> Merge(int[][] intervals)",
+          "{",
+          "    Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));",
+          "    var merged = new List<int[]>();",
+          "    foreach (var iv in intervals)",
+          "    {",
+          "        if (merged.Count > 0 && iv[0] <= merged[^1][1])",
+          "            merged[^1][1] = Math.Max(merged[^1][1], iv[1]);",
+          "        else",
+          "            merged.Add(new[] { iv[0], iv[1] });",
+          "    }",
+          "    return merged;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "explain": "排序 O(n log n)，之後掃一次 O(n)，排序主導 → O(n log n)。\n\n區間題的第一步幾乎都是「依起點排序」，所以 O(n log n) 是很常見的答案。如果題目保證輸入已排序，就只剩 O(n)。\n\n（這題不問空間：輸出最多 n 個區間，排序的額外空間依語言而定。）"
+    },
+    {
+      "id": "intervals-002",
+      "topic": "intervals",
+      "title": "插入一個新區間",
+      "context": "n = len(intervals)，intervals 已依起點排序且互不重疊",
+      "code": {
+        "python": [
+          "def insert(intervals, added):",
+          "    result = []",
+          "    i, n = 0, len(intervals)",
+          "    while i < n and intervals[i][1] < added[0]:",
+          "        result.append(intervals[i])",
+          "        i += 1",
+          "    start, end = added",
+          "    while i < n and intervals[i][0] <= end:",
+          "        start = min(start, intervals[i][0])",
+          "        end = max(end, intervals[i][1])",
+          "        i += 1",
+          "    result.append([start, end])",
+          "    result.extend(intervals[i:])",
+          "    return result"
+        ],
+        "csharp": [
+          "List<int[]> Insert(int[][] intervals, int[] added)",
+          "{",
+          "    var result = new List<int[]>();",
+          "    int i = 0, n = intervals.Length;",
+          "    while (i < n && intervals[i][1] < added[0])",
+          "        result.Add(intervals[i++]);",
+          "    int start = added[0], end = added[1];",
+          "    while (i < n && intervals[i][0] <= end)",
+          "    {",
+          "        start = Math.Min(start, intervals[i][0]);",
+          "        end = Math.Max(end, intervals[i][1]);",
+          "        i++;",
+          "    }",
+          "    result.Add(new[] { start, end });",
+          "    while (i < n) result.Add(intervals[i++]);",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(log n)", "O(n²)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "explain": "三段迴圈共用同一個 i，i 從 0 走到 n 只走一次，合計 O(n)。不需要排序，因為輸入已經排好了。\n\n可以用二分搜在 O(log n) 找到插入位置，但結果陣列還是要把 n 個區間放進去，所以整體仍是 O(n)。\n\nresult 最多 n+1 個區間，空間 O(n)。"
+    },
+    {
+      "id": "greedy-001",
+      "topic": "greedy",
+      "title": "Kadane 最大子陣列和",
+      "context": "n = len(nums)，n ≥ 1",
+      "code": {
+        "python": [
+          "def max_subarray(nums):",
+          "    best = current = nums[0]",
+          "    for i in range(1, len(nums)):",
+          "        current = max(nums[i], current + nums[i])",
+          "        best = max(best, current)",
+          "    return best"
+        ],
+        "csharp": [
+          "long MaxSubarray(int[] nums)",
+          "{",
+          "    long best = nums[0], current = nums[0];",
+          "    for (int i = 1; i < nums.Length; i++)",
+          "    {",
+          "        current = Math.Max(nums[i], current + nums[i]);",
+          "        best = Math.Max(best, current);",
+          "    }",
+          "    return best;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(n³)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "一次掃描，每步 O(1)，O(n)；只用兩個變數，O(1) 空間。\n\n對照：列舉所有子陣列再加總是 O(n³)；列舉起點、邊走邊加是 O(n²)；分治法是 O(n log n)；Kadane 的貪心觀察（前面的和是負的就丟掉重來）直接做到 O(n)。\n\n小陷阱：如果寫成 `for x in nums[1:]`，Python 的切片會複製一份，空間就變 O(n)。"
+    },
+    {
+      "id": "greedy-002",
+      "topic": "greedy",
+      "title": "能不能跳到終點",
+      "context": "n = len(jumps)，jumps[i] 是在位置 i 最多能跳幾格",
+      "code": {
+        "python": [
+          "def can_reach_end(jumps):",
+          "    farthest = 0",
+          "    for i, step in enumerate(jumps):",
+          "        if i > farthest:",
+          "            return False",
+          "        farthest = max(farthest, i + step)",
+          "    return True"
+        ],
+        "csharp": [
+          "bool CanReachEnd(int[] jumps)",
+          "{",
+          "    int farthest = 0;",
+          "    for (int i = 0; i < jumps.Length; i++)",
+          "    {",
+          "        if (i > farthest) return false;",
+          "        farthest = Math.Max(farthest, i + jumps[i]);",
+          "    }",
+          "    return true;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "explain": "只記「目前能到的最遠位置」，掃一次就知道答案，O(n) 時間、O(1) 空間。\n\n對照：用 DP 記錄每一格能不能到，並從每一格往後試所有跳法，是 O(n²)；暴力遞迴試所有路徑是指數級。貪心之所以快，是因為它證明了「只要知道最遠能到哪」就夠了。"
+    },
+    {
+      "id": "math-001",
+      "topic": "math",
+      "title": "試除法判斷質數",
+      "context": "以 n 的數值大小來看",
+      "code": {
+        "python": [
+          "def is_prime(n):",
+          "    if n < 2:",
+          "        return False",
+          "    i = 2",
+          "    while i * i <= n:",
+          "        if n % i == 0:",
+          "            return False",
+          "        i += 1",
+          "    return True"
+        ],
+        "csharp": [
+          "bool IsPrime(long n)",
+          "{",
+          "    if (n < 2) return false;",
+          "    for (long i = 2; i * i <= n; i++)",
+          "    {",
+          "        if (n % i == 0) return false;",
+          "    }",
+          "    return true;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(√n)", "choices": ["O(n)", "O(√n)", "O(log n)", "O(n log n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(√n)", "O(log n)", "O(n)"] },
+      "explain": "條件是 `i * i <= n`，也就是 i ≤ √n，最多跑 √n 圈。如果 n 有大於 √n 的因數，一定有一個對應的因數小於 √n，所以檢查到 √n 就夠。\n\n數字感：n = 10¹² 時，O(n) 要一兆圈，O(√n) 只要一百萬圈，O(log n) 只要 40 圈。"
+    },
+    {
+      "id": "math-002",
+      "topic": "math",
+      "title": "快速冪",
+      "context": "以 n 的數值大小來看；有取模，所以乘法視為 O(1)",
+      "code": {
+        "python": [
+          "def power(base, n, mod):",
+          "    result = 1",
+          "    base %= mod",
+          "    while n > 0:",
+          "        if n & 1:",
+          "            result = result * base % mod",
+          "        base = base * base % mod",
+          "        n >>= 1",
+          "    return result"
+        ],
+        "csharp": [
+          "long Power(long b, long n, long mod)",
+          "{",
+          "    long result = 1;",
+          "    b %= mod;",
+          "    while (n > 0)",
+          "    {",
+          "        if ((n & 1) == 1) result = result * b % mod;",
+          "        b = b * b % mod;",
+          "        n >>= 1;",
+          "    }",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(log n)", "choices": ["O(n)", "O(log n)", "O(√n)", "O(1)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "explain": "每圈 `n >>= 1` 就是 n 除以 2，跑的圈數等於 n 的二進位位數，約 log₂n。\n\n直接乘 n 次是 O(n)。快速冪利用 base² → base⁴ → base⁸ 的平方，把 n 次乘法壓成 log n 次，例如算 3¹⁰⁰⁰⁰⁰⁰ 只要約 20 圈。"
+    },
+    {
+      "id": "math-003",
+      "topic": "math",
+      "title": "數字的位數和",
+      "context": "以 n 的數值大小來看",
+      "code": {
+        "python": [
+          "def digit_sum(n):",
+          "    total = 0",
+          "    while n > 0:",
+          "        total += n % 10",
+          "        n //= 10",
+          "    return total"
+        ],
+        "csharp": [
+          "int DigitSum(long n)",
+          "{",
+          "    int total = 0;",
+          "    while (n > 0)",
+          "    {",
+          "        total += (int)(n % 10);",
+          "        n /= 10;",
+          "    }",
+          "    return total;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(log n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "explain": "每圈除以 10，圈數等於位數 ⌊log₁₀ n⌋ + 1。n = 1,000,000 只要 7 圈。\n\nlog 的底數不影響 Big-O：log₁₀ n = log₂ n ÷ log₂ 10，只差一個常數倍，所以都寫 O(log n)。\n\n容易誤判成 O(n)：要分清楚「n 的數值」和「n 的位數」。這裡的成本跟位數成正比。"
+    },
+    {
+      "id": "math-004",
+      "topic": "math",
+      "title": "埃氏篩法",
+      "context": "計算小於 n 的質數個數",
+      "code": {
+        "python": [
+          "def count_primes(n):",
+          "    if n < 3:",
+          "        return 0",
+          "    is_prime = [True] * n",
+          "    is_prime[0] = is_prime[1] = False",
+          "    i = 2",
+          "    while i * i < n:",
+          "        if is_prime[i]:",
+          "            for j in range(i * i, n, i):",
+          "                is_prime[j] = False",
+          "        i += 1",
+          "    return sum(is_prime)"
+        ],
+        "csharp": [
+          "int CountPrimes(int n)",
+          "{",
+          "    if (n < 3) return 0;",
+          "    var isPrime = Enumerable.Repeat(true, n).ToArray();",
+          "    isPrime[0] = isPrime[1] = false;",
+          "    for (long i = 2; i * i < n; i++)",
+          "    {",
+          "        if (!isPrime[i]) continue;",
+          "        for (long j = i * i; j < n; j += i)",
+          "            isPrime[j] = false;",
+          "    }",
+          "    return isPrime.Count(p => p);",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log log n)", "choices": ["O(n)", "O(n log log n)", "O(n log n)", "O(n√n)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(√n)", "O(n)", "O(n log n)"] },
+      "explain": "只有質數 p 才會往下刪，每個 p 刪掉約 n/p 個倍數。總成本 ≈ n·(1/2 + 1/3 + 1/5 + 1/7 + …)，質數倒數和成長得像 log log n，所以是 O(n log log n)。\n\nlog log n 長得非常慢，n = 10⁹ 時也才約 3，實務上接近線性。\n\n如果不檢查 `is_prime[i]`、對每個 i 都刪倍數，就變成調和級數 n·(1/2 + 1/3 + 1/4 + …) = O(n log n)。\n\nis_prime 陣列 n 格，空間 O(n)。"
+    },
+    {
+      "id": "math-005",
+      "topic": "math",
+      "title": "內層步長是 i 的雙層迴圈",
+      "context": "n 是正整數",
+      "code": {
+        "python": [
+          "def count_multiples(n):",
+          "    count = 0",
+          "    for i in range(1, n + 1):",
+          "        for j in range(i, n + 1, i):",
+          "            count += 1",
+          "    return count"
+        ],
+        "csharp": [
+          "long CountMultiples(int n)",
+          "{",
+          "    long count = 0;",
+          "    for (int i = 1; i <= n; i++)",
+          "        for (int j = i; j <= n; j += i)",
+          "            count++;",
+          "    return count;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(n√n)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "explain": "內層以步長 i 從 i 走到 n，跑 n/i 圈。總和 = n/1 + n/2 + n/3 + … + n/n = n·(1 + 1/2 + … + 1/n)。\n\n括號裡是調和級數，約等於 ln n，所以總共 O(n log n)。\n\n這是 log n 的另一個來源：不是「除以 2」，而是調和級數。看到「內層跑 n/i 次」就要想到它。"
+    },
+    {
+      "id": "bits-001",
+      "topic": "bits",
+      "title": "逐位數 0 到 n 每個數的 1",
+      "context": "回傳長度 n+1 的陣列",
+      "code": {
+        "python": [
+          "def bit_counts(n):",
+          "    result = []",
+          "    for i in range(n + 1):",
+          "        count = 0",
+          "        x = i",
+          "        while x:",
+          "            count += x & 1",
+          "            x >>= 1",
+          "        result.append(count)",
+          "    return result"
+        ],
+        "csharp": [
+          "int[] BitCounts(int n)",
+          "{",
+          "    var result = new int[n + 1];",
+          "    for (int i = 0; i <= n; i++)",
+          "    {",
+          "        int count = 0;",
+          "        int x = i;",
+          "        while (x != 0)",
+          "        {",
+          "            count += x & 1;",
+          "            x >>= 1;",
+          "        }",
+          "        result[i] = count;",
+          "    }",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "explain": "內層每圈右移一位，圈數等於 i 的二進位位數，最多約 log₂n。外層 n+1 次 → O(n log n)。\n\nresult 有 n+1 格，空間 O(n)。\n\n下一題用 DP 重用之前的結果，可以降到 O(n)。"
+    },
+    {
+      "id": "bits-002",
+      "topic": "bits",
+      "title": "用 DP 數 0 到 n 每個數的 1",
+      "context": "回傳長度 n+1 的陣列",
+      "code": {
+        "python": [
+          "def bit_counts(n):",
+          "    result = [0] * (n + 1)",
+          "    for i in range(1, n + 1):",
+          "        result[i] = result[i >> 1] + (i & 1)",
+          "    return result"
+        ],
+        "csharp": [
+          "int[] BitCounts(int n)",
+          "{",
+          "    var result = new int[n + 1];",
+          "    for (int i = 1; i <= n; i++)",
+          "        result[i] = result[i >> 1] + (i & 1);",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(log n)", "O(n²)"] },
+      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "explain": "i 右移一位（i >> 1）一定比 i 小，答案已經算好了；再加上最低位是不是 1。每個 i 只做 O(1) 的事，總共 O(n)。\n\nresult 有 n+1 格，空間 O(n)。\n\n這題同時是 Bit Manipulation 和 DP：重用子問題，把 O(n log n) 降到 O(n)。"
+    },
+    {
+      "id": "bits-003",
+      "topic": "bits",
+      "title": "XOR 找出唯一的數",
+      "context": "n = len(nums)；除了一個數，其他都剛好出現兩次",
+      "code": {
+        "python": [
+          "def single_number(nums):",
+          "    result = 0",
+          "    for x in nums:",
+          "        result ^= x",
+          "    return result"
+        ],
+        "csharp": [
+          "int SingleNumber(int[] nums)",
+          "{",
+          "    int result = 0;",
+          "    foreach (var x in nums)",
+          "        result ^= x;",
+          "    return result;",
+          "}"
+        ]
+      },
+      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(1)", "O(n²)"] },
+      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n log n)"] },
+      "explain": "掃一次，每步一個 XOR，O(n)。x ^ x = 0、x ^ 0 = x，所以成對的數全部抵銷，剩下唯一的那個。\n\n只用一個變數，空間 O(1)。對照：用 set 或 dict 計數也是 O(n) 時間，但要 O(n) 空間。"
+    }
+  ]
+}
