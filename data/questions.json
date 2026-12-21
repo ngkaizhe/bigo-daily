@@ -1,24 +1,78 @@
 {
   "version": 1,
   "topics": [
-    { "key": "arrays", "name": "Arrays & Hashing" },
-    { "key": "two-pointers", "name": "Two Pointers" },
-    { "key": "sliding-window", "name": "Sliding Window" },
-    { "key": "stack", "name": "Stack" },
-    { "key": "binary-search", "name": "Binary Search" },
-    { "key": "linked-list", "name": "Linked List" },
-    { "key": "trees", "name": "Trees" },
-    { "key": "tries", "name": "Tries" },
-    { "key": "heap", "name": "Heap / Priority Queue" },
-    { "key": "backtracking", "name": "Backtracking" },
-    { "key": "graphs", "name": "Graphs" },
-    { "key": "advanced-graphs", "name": "Advanced Graphs" },
-    { "key": "intervals", "name": "Intervals" },
-    { "key": "dp-1d", "name": "1-D Dynamic Programming" },
-    { "key": "dp-2d", "name": "2-D Dynamic Programming" },
-    { "key": "greedy", "name": "Greedy" },
-    { "key": "math", "name": "Math & Geometry" },
-    { "key": "bits", "name": "Bit Manipulation" }
+    {
+      "key": "arrays",
+      "name": "Arrays & Hashing"
+    },
+    {
+      "key": "two-pointers",
+      "name": "Two Pointers"
+    },
+    {
+      "key": "sliding-window",
+      "name": "Sliding Window"
+    },
+    {
+      "key": "stack",
+      "name": "Stack"
+    },
+    {
+      "key": "binary-search",
+      "name": "Binary Search"
+    },
+    {
+      "key": "linked-list",
+      "name": "Linked List"
+    },
+    {
+      "key": "trees",
+      "name": "Trees"
+    },
+    {
+      "key": "tries",
+      "name": "Tries"
+    },
+    {
+      "key": "heap",
+      "name": "Heap / Priority Queue"
+    },
+    {
+      "key": "backtracking",
+      "name": "Backtracking"
+    },
+    {
+      "key": "graphs",
+      "name": "Graphs"
+    },
+    {
+      "key": "advanced-graphs",
+      "name": "Advanced Graphs"
+    },
+    {
+      "key": "intervals",
+      "name": "Intervals"
+    },
+    {
+      "key": "dp-1d",
+      "name": "1-D Dynamic Programming"
+    },
+    {
+      "key": "dp-2d",
+      "name": "2-D Dynamic Programming"
+    },
+    {
+      "key": "greedy",
+      "name": "Greedy"
+    },
+    {
+      "key": "math",
+      "name": "Math & Geometry"
+    },
+    {
+      "key": "bits",
+      "name": "Bit Manipulation"
+    }
   ],
   "questions": [
     {
@@ -46,9 +100,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n·m)", "choices": ["O(n + m)", "O(n·m)", "O(n log m)", "O(n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(m)", "O(n + m)"] },
-      "explain": "`x in b` 對 list 是從頭掃到尾的線性搜尋，最壞要看完 m 個元素（C# 的 `List.Contains` 也一樣）。外層跑 n 次、每次最多 O(m)，所以是 O(n·m)。\n\n沒有配置跟輸入大小成比例的空間，空間 O(1)。\n\n把 b 先轉成 set／HashSet，每次查詢就變成平均 O(1)，見下一題。"
+      "time": {
+        "answer": "O(n·m)",
+        "choices": [
+          "O(n + m)",
+          "O(n·m)",
+          "O(n log m)",
+          "O(n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(m)",
+          "O(n + m)"
+        ]
+      },
+      "explain": "`x in b` 對 list 是從頭掃到尾的線性搜尋，最壞要看完 m 個元素（C# 的 `List.Contains` 也一樣）。外層跑 n 次、每次最多 O(m)，所以是 O(n·m)。\n\n沒有配置跟輸入大小成比例的空間，空間 O(1)。\n\n把 b 先轉成 set／HashSet，每次查詢就變成平均 O(1)，見下一題。",
+      "related": [
+        "arrays-002"
+      ]
     },
     {
       "id": "arrays-002",
@@ -77,9 +150,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n + m)", "choices": ["O(n + m)", "O(n·m)", "O(n log m)", "O(m)"] },
-      "space": { "answer": "O(m)", "choices": ["O(1)", "O(n)", "O(m)", "O(n·m)"] },
-      "explain": "建 set 要把 b 的 m 個元素全部放進去，O(m)。之後 n 次查詢，每次平均 O(1)，合計 O(n + m)。\n\nset 存了 m 個元素，空間 O(m)。\n\n注意 hash 查詢是「平均」O(1)，極端碰撞時會退化，面試一般以平均情況計算。"
+      "time": {
+        "answer": "O(n + m)",
+        "choices": [
+          "O(n + m)",
+          "O(n·m)",
+          "O(n log m)",
+          "O(m)"
+        ]
+      },
+      "space": {
+        "answer": "O(m)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(m)",
+          "O(n·m)"
+        ]
+      },
+      "explain": "建 set 要把 b 的 m 個元素全部放進去，O(m)。之後 n 次查詢，每次平均 O(1)，合計 O(n + m)。\n\nset 存了 m 個元素，空間 O(m)。\n\n注意 hash 查詢是「平均」O(1)，極端碰撞時會退化，面試一般以平均情況計算。",
+      "related": [
+        "arrays-001"
+      ]
     },
     {
       "id": "arrays-003",
@@ -106,8 +198,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "time": {
+        "answer": "O(n²)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
       "explain": "字串是不可變的，`ch + result` 每次都會建一個新字串，把 result 整段複製過去。第 i 圈複製約 i 個字元，1 + 2 + … + n = n(n+1)/2，所以是 O(n²)。\n\n同一時間只留著目前的 result（舊的會被回收），空間 O(n)。\n\n改法：Python 收集到 list 再 `''.join(...)`，C# 用 `StringBuilder` 或 char 陣列。補充：CPython 對 `s += ch`（往後接）有就地擴充的優化，有時看起來接近 O(n)，但那是實作細節、不保證；往前接完全吃不到這個優化。"
     },
     {
@@ -135,8 +243,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(n³)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "time": {
+        "answer": "O(n²)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(n³)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
       "explain": "`nums[:i + 1]` 會複製出一個新的 list（C# 對陣列用 range `nums[..(i + 1)]` 也會複製出新陣列），複製 i+1 個元素再加總，每圈 O(i)。全部加起來 O(n²)。\n\n每圈的暫時切片最長 n 個元素，用完就丟，所以額外空間是 O(n)，不是 O(n²)。\n\n用一個變數邊走邊累加 prefix sum，就能降到 O(n) 時間、O(1) 空間。"
     },
     {
@@ -169,8 +293,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(n log n)", "O(log n)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n log n)",
+          "O(log n)"
+        ]
+      },
       "explain": "一次走過兩個字串，O(n)。最後的 `all(...)` 只看 26 格，是常數時間。\n\ncount 固定 26 格，不會隨 n 變大，所以空間是 O(1)。這是常見的陷阱：「有開陣列」不代表空間是 O(n)，要看它會不會跟著輸入長大。\n\n如果字元集不限（例如任意 Unicode），改用 dict 計數，空間就要看相異字元數。"
     },
     {
@@ -204,8 +344,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n·k log k)", "choices": ["O(n·k)", "O(n·k log k)", "O(n log n)", "O(n²·k)"] },
-      "space": { "answer": "O(n·k)", "choices": ["O(n)", "O(k)", "O(n·k)", "O(n²)"] },
+      "time": {
+        "answer": "O(n·k log k)",
+        "choices": [
+          "O(n·k)",
+          "O(n·k log k)",
+          "O(n log n)",
+          "O(n²·k)"
+        ]
+      },
+      "space": {
+        "answer": "O(n·k)",
+        "choices": [
+          "O(n)",
+          "O(k)",
+          "O(n·k)",
+          "O(n²)"
+        ]
+      },
       "explain": "每個字排序 O(k log k)，做 n 次 → O(n·k log k)。組 key、算 hash 是 O(k)，被排序的成本蓋過。\n\n字典裡存了所有 key 和原本的字，總長度 O(n·k)。\n\n如果改用「26 格的字母計數」當 key，就不用排序，可以降到 O(n·k)。"
     },
     {
@@ -245,8 +401,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ]
+      },
       "explain": "看起來是兩層迴圈，但 while 只會從「連續段的起點」（`x - 1` 不存在）開始走。每個數字只會被它所屬那一段的起點走到一次，所以所有 while 加起來最多 n 步。外層 n 次＋內層總共 n 次 = O(n)，這就是攤提分析。\n\nset 存 n 個數，空間 O(n)。\n\n如果拿掉 `x - 1 not in seen` 這個判斷，每個數字都會往後走一遍，最壞就變 O(n²)。"
     },
     {
@@ -275,8 +447,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "time": {
+        "answer": "O(n²)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
       "explain": "Python 的 list 和 C# 的 List<T> 底層都是連續陣列。移掉第 0 個元素，後面全部都要往前搬一格，成本是目前長度。n + (n−1) + … + 1 = O(n²)。\n\n沒有額外配置，空間 O(1)。\n\n從尾巴拿（`pop()`／`RemoveAt(Count - 1)`）是 O(1)；真的要從頭拿，Python 用 `collections.deque.popleft()`，C# 用 `Queue<T>.Dequeue()`，都是 O(1)。"
     },
     {
@@ -307,8 +495,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "time": {
+        "answer": "O(n log n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
       "explain": "排序 O(n log n) 主導，後面掃一次 O(n)，合計 O(n log n)。\n\n`sorted()` 會回傳一個新的 list（C# 這裡也 Clone 了一份），所以額外空間是 O(n)。如果直接 `nums.sort()` 就地排序，額外空間就看排序演算法本身。\n\n用 set 可以做到 O(n) 時間，同樣要 O(n) 空間。"
     },
     {
@@ -342,8 +546,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "兩個指標從兩端往中間靠，最多 n/2 圈，O(n)。只用兩個整數變數，空間 O(1)。\n\n對照：Python 的 `s == s[::-1]` 也是 O(n) 時間，但 `[::-1]` 會複製出一個新字串，空間是 O(n)。"
     },
     {
@@ -386,7 +606,15 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n²)", "choices": ["O(n log n)", "O(n²)", "O(n³)", "O(n² log n)"] },
+      "time": {
+        "answer": "O(n²)",
+        "choices": [
+          "O(n log n)",
+          "O(n²)",
+          "O(n³)",
+          "O(n² log n)"
+        ]
+      },
       "explain": "排序 O(n log n)。外層 n 次，每次內層的 left、right 從兩端往中間收，最多 n 步 → O(n²)，蓋過排序的成本。\n\n暴力三層迴圈是 O(n³)，雙指標把最內層省掉了。\n\n（這題不問空間：就地排序的額外空間要看語言的排序實作，Python 的 Timsort 最壞 O(n)，C# 的 introsort 是 O(log n)。）"
     },
     {
@@ -423,9 +651,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
-      "explain": "read 從頭走到尾一次，write 只會在 read 後面，每圈 O(1)，合計 O(n)。直接覆寫原陣列，空間 O(1)。\n\n下一題是同樣目標、但用「刪除」來做的版本，複雜度差很多。"
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
+      "explain": "read 從頭走到尾一次，write 只會在 read 後面，每圈 O(1)，合計 O(n)。直接覆寫原陣列，空間 O(1)。\n\n下一題是同樣目標、但用「刪除」來做的版本，複雜度差很多。",
+      "related": [
+        "two-pointers-004"
+      ]
     },
     {
       "id": "two-pointers-004",
@@ -458,9 +705,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
-      "explain": "迴圈本身最多跑 n 圈，但 `del nums[i]`／`RemoveAt(i)` 要把 i 後面的元素全部往前搬，成本 O(n − i)。最壞情況是所有元素都一樣：每圈都在 i = 1 刪除，每次搬 n−1、n−2、… 個 → O(n²)。\n\n沒有額外配置，空間 O(1)。\n\n上一題的讀寫雙指標只做覆寫、不做刪除，所以是 O(n)。"
+      "time": {
+        "answer": "O(n²)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
+      "explain": "迴圈本身最多跑 n 圈，但 `del nums[i]`／`RemoveAt(i)` 要把 i 後面的元素全部往前搬，成本 O(n − i)。最壞情況是所有元素都一樣：每圈都在 i = 1 刪除，每次搬 n−1、n−2、… 個 → O(n²)。\n\n沒有額外配置，空間 O(1)。\n\n上一題的讀寫雙指標只做覆寫、不做刪除，所以是 O(n)。",
+      "related": [
+        "two-pointers-003"
+      ]
     },
     {
       "id": "sliding-window-001",
@@ -500,7 +766,15 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
       "explain": "for 裡面有 while，但 left 只會往右走、不會回頭，最多走 n 步。每個字元最多被加入 window 一次、移除一次，所以全部 while 加起來 O(n)，整體 O(n)。\n\n滑動視窗題看到「迴圈裡有迴圈」先別急著說 O(n²)，要看內層的指標有沒有回頭。\n\n（這題不問空間：window 大小取決於相異字元數，字元集固定時是 O(1)，不固定時是 O(n)。）"
     },
     {
@@ -528,9 +802,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n·k)", "choices": ["O(n)", "O(n·k)", "O(n + k)", "O(k log n)"] },
-      "space": { "answer": "O(k)", "choices": ["O(1)", "O(k)", "O(n)", "O(n·k)"] },
-      "explain": "每個起點都把長度 k 的切片複製出來再加總，O(k)。共有 n − k + 1 個起點 → O((n − k + 1)·k)，一般寫成 O(n·k)。\n\n切片暫存 k 個元素、用完就丟，空間 O(k)。\n\n真正的滑動視窗是「加進右邊新元素、扣掉左邊舊元素」，每步 O(1)，整體 O(n)、空間 O(1)，見下一題。"
+      "time": {
+        "answer": "O(n·k)",
+        "choices": [
+          "O(n)",
+          "O(n·k)",
+          "O(n + k)",
+          "O(k log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(k)",
+        "choices": [
+          "O(1)",
+          "O(k)",
+          "O(n)",
+          "O(n·k)"
+        ]
+      },
+      "explain": "每個起點都把長度 k 的切片複製出來再加總，O(k)。共有 n − k + 1 個起點 → O((n − k + 1)·k)，一般寫成 O(n·k)。\n\n切片暫存 k 個元素、用完就丟，空間 O(k)。\n\n真正的滑動視窗是「加進右邊新元素、扣掉左邊舊元素」，每步 O(1)，整體 O(n)、空間 O(1)，見下一題。",
+      "related": [
+        "sliding-window-003"
+      ]
     },
     {
       "id": "sliding-window-003",
@@ -565,9 +858,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n·k)", "O(k)", "O(n log k)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(k)", "O(n)", "O(log n)"] },
-      "explain": "第一個迴圈 k 步，第二個迴圈 n − k 步，合計 n 步，每步 O(1) → O(n)。跟 k 多大無關。\n\n只用幾個變數，空間 O(1)。這就是滑動視窗相對於「每次重算」的好處。"
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n·k)",
+          "O(k)",
+          "O(n log k)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(k)",
+          "O(n)",
+          "O(log n)"
+        ]
+      },
+      "explain": "第一個迴圈 k 步，第二個迴圈 n − k 步，合計 n 步，每步 O(1) → O(n)。跟 k 多大無關。\n\n只用幾個變數，空間 O(1)。這就是滑動視窗相對於「每次重算」的好處。",
+      "related": [
+        "sliding-window-002"
+      ]
     },
     {
       "id": "stack-001",
@@ -608,8 +920,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "每個字元處理一次，push／pop 都是 O(1)，合計 O(n)。\n\n最壞情況是全部都是左括號，例如 `((((((`，stack 會長到 n，空間 O(n)。pairs 只有 3 組，是常數。"
     },
     {
@@ -643,8 +971,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "又是「for 裡面有 while」。關鍵是每個索引只會被 push 一次、最多被 pop 一次，所以 while 全部加起來不超過 n 次。整體 O(n)（攤提）。\n\nresult 是 n 格，stack 最壞（遞減序列）也會存 n 個索引，空間 O(n)。"
     },
     {
@@ -675,8 +1019,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "`min(...)`／`Min()` 要掃過所有元素才知道誰最小，每次 O(n)。只是掃描，沒有複製，額外空間 O(1)。\n\n標準解法是多維護一個「到目前為止的最小值」堆疊，push 時一起推、pop 時一起彈，get_min 就變成 O(1)，代價是多 O(n) 空間。用空間換時間的典型例子。"
     },
     {
@@ -713,8 +1073,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(log n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "time": {
+        "answer": "O(log n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(√n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
       "explain": "每圈把搜尋範圍砍掉一半：n → n/2 → n/4 → … → 1，要砍 log₂n 次。\n\n感受一下數字：n = 1,000 大約 10 圈，n = 1,000,000 大約 20 圈，n = 10 億大約 30 圈。資料量乘以 1000，只多 10 圈，這就是 log n。\n\n迴圈版只用幾個變數，空間 O(1)。"
     },
     {
@@ -744,8 +1120,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(log n)", "choices": ["O(1)", "O(log n)", "O(√n)", "O(n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "time": {
+        "answer": "O(log n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(√n)",
+          "O(n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(√n)"
+        ]
+      },
       "explain": "這段在問：「n 要除以 2 幾次才會變成 1？」答案就是 log₂n 的定義。n = 1024 要 10 圈；n 翻倍只多 1 圈。\n\n記一個口訣：每圈把問題「乘上或除以一個常數」→ log n；每圈「加上或減掉一個常數」→ n。"
     },
     {
@@ -781,9 +1173,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
-      "explain": "內層的 j 從 1 開始每次乘 2，到 n 要 log₂n 圈，而且跟 i 無關。外層 n 次 × 內層 log n 次 = O(n log n)。\n\n對照：如果內層是 `j += 2`，就要 n/2 圈，整體變成 O(n²)。只差一個運算子，複雜度差很多。"
+      "time": {
+        "answer": "O(n log n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
+      "explain": "內層的 j 從 1 開始每次乘 2，到 n 要 log₂n 圈，而且跟 i 無關。外層 n 次 × 內層 log n 次 = O(n log n)。\n\n對照：如果內層是 `j += 2`，就要 n/2 圈，整體變成 O(n²)。只差一個運算子，複雜度差很多。",
+      "related": [
+        "binary-search-004"
+      ]
     },
     {
       "id": "binary-search-004",
@@ -818,8 +1229,19 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "explain": "直覺會說 O(n log n)，但內層起點是 i：從 i 翻倍到超過 n，只要約 log₂(n/i) + 1 圈，i 越大圈數越少。\n\n分組來算：i 在 (n/2, n] 的約 n/2 個，每個跑 1 圈；i 在 (n/4, n/2] 的約 n/4 個，每個跑 2 圈；i 在 (n/8, n/4] 的跑 3 圈……\n\n總和 ≈ n·(1/2 + 2/4 + 3/8 + 4/16 + …) = n·2 = 2n，所以是 O(n)。\n\n重點：內層「看起來」是 log n，但如果它的範圍跟外層變數有關，要實際加總，不能直接相乘。"
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "explain": "直覺會說 O(n log n)，但內層起點是 i：從 i 翻倍到超過 n，只要約 log₂(n/i) + 1 圈，i 越大圈數越少。\n\n分組來算：i 在 (n/2, n] 的約 n/2 個，每個跑 1 圈；i 在 (n/4, n/2] 的約 n/4 個，每個跑 2 圈；i 在 (n/8, n/4] 的跑 3 圈……\n\n總和 ≈ n·(1/2 + 2/4 + 3/8 + 4/16 + …) = n·2 = 2n，所以是 O(n)。\n\n重點：內層「看起來」是 log n，但如果它的範圍跟外層變數有關，要實際加總，不能直接相乘。",
+      "related": [
+        "binary-search-003"
+      ]
     },
     {
       "id": "binary-search-005",
@@ -850,8 +1272,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(log n)", "O(n)", "O(n log n)", "O(log² n)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(log² n)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
       "explain": "遞迴確實只有 log n 層，但每一層的切片都會「複製」一半的陣列：n/2 + n/4 + n/8 + … ≈ n，所以時間是 O(n)，切片成本反而主導了。\n\n空間：每一層的切片在遞迴返回前都還活著，n/2 + n/4 + … ≈ n，再加上 O(log n) 的呼叫堆疊，總共 O(n)。\n\n改成傳 lo、hi 索引而不是切片，就回到 O(log n) 時間；空間是 O(log n)（遞迴）或 O(1)（迴圈）。"
     },
     {
@@ -887,8 +1325,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log M)", "choices": ["O(n log n)", "O(n log M)", "O(n·M)", "O(log M)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log M)", "O(M)"] },
+      "time": {
+        "answer": "O(n log M)",
+        "choices": [
+          "O(n log n)",
+          "O(n log M)",
+          "O(n·M)",
+          "O(log M)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log M)",
+          "O(M)"
+        ]
+      },
       "explain": "二分搜的對象不是陣列，而是「速度」的範圍 1 到 M，所以迴圈跑 log M 圈。每一圈都要掃過所有 piles 算出需要的時數，O(n)。合計 O(n log M)。\n\n`max(piles)` 一開始 O(n)，被蓋過。Python 的 generator 和 C# 的 LINQ Sum 都是邊算邊加，不會建立暫存陣列，空間 O(1)。\n\n重點：log 裡面放的是「被二分的那個範圍」的大小，不一定是 n。"
     },
     {
@@ -929,8 +1383,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(log(m·n))", "choices": ["O(log(m·n))", "O(m log n)", "O(m + n)", "O(m·n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(m)", "O(log(m·n))", "O(m·n)"] },
+      "time": {
+        "answer": "O(log(m·n))",
+        "choices": [
+          "O(log(m·n))",
+          "O(m log n)",
+          "O(m + n)",
+          "O(m·n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(m)",
+          "O(log(m·n))",
+          "O(m·n)"
+        ]
+      },
       "explain": "把 m·n 個格子當成一條排序好的陣列，用 `mid // cols`、`mid % cols` 換算回座標，不需要真的攤平。對 m·n 個元素二分搜 → O(log(m·n))，也等於 O(log m + log n)。\n\nO(m log n) 是「每一列各做一次二分搜」的寫法；O(m + n) 是從右上角開始走的寫法（適用於每列、每行各自排序但整體不連續的矩陣）。"
     },
     {
@@ -966,9 +1436,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
-      "explain": "每個節點走過一次、改一次指標，O(n)。只用 prev、curr、nxt 三個變數，沒有建立新節點，空間 O(1)。\n\n下一題的遞迴版本時間一樣，但空間不一樣。"
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
+      "explain": "每個節點走過一次、改一次指標，O(n)。只用 prev、curr、nxt 三個變數，沒有建立新節點，空間 O(1)。\n\n下一題的遞迴版本時間一樣，但空間不一樣。",
+      "related": [
+        "linked-list-002"
+      ]
     },
     {
       "id": "linked-list-002",
@@ -997,9 +1486,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
-      "explain": "時間跟迴圈版一樣 O(n)。\n\n雖然沒有建新節點，但遞迴會一路呼叫到串列尾端，深度等於 n，每一層呼叫都在呼叫堆疊上佔一格，所以空間是 O(n)。\n\n實務上 n 很大時，Python 會撞到遞迴上限（預設約 1000 層），C# 可能 StackOverflow。算空間時別忘了呼叫堆疊。"
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ]
+      },
+      "explain": "時間跟迴圈版一樣 O(n)。\n\n雖然沒有建新節點，但遞迴會一路呼叫到串列尾端，深度等於 n，每一層呼叫都在呼叫堆疊上佔一格，所以空間是 O(n)。\n\n實務上 n 很大時，Python 會撞到遞迴上限（預設約 1000 層），C# 可能 StackOverflow。算空間時別忘了呼叫堆疊。",
+      "related": [
+        "linked-list-001"
+      ]
     },
     {
       "id": "linked-list-003",
@@ -1028,8 +1536,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(n²)", "O(1)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(√n)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(log n)",
+          "O(n²)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(√n)"
+        ]
+      },
       "explain": "fast 每圈走兩步，走到底約 n/2 圈。「每圈走兩步」只是常數倍，不是除以 2 的那種 log，仍然是 O(n)。\n\n只用兩個指標，空間 O(1)。\n\n對照：log n 來自「問題規模每圈除以常數」，不是「每圈多走幾步」。"
     },
     {
@@ -1055,8 +1579,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(k²·n)", "choices": ["O(k·n)", "O(k·n·log k)", "O(k²·n)", "O(n log k)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(k)", "O(n)", "O(k·n)"] },
+      "time": {
+        "answer": "O(k²·n)",
+        "choices": [
+          "O(k·n)",
+          "O(k·n·log k)",
+          "O(k²·n)",
+          "O(n log k)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(k)",
+          "O(n)",
+          "O(k·n)"
+        ]
+      },
       "explain": "第 i 次合併時，result 已經累積了 (i−1)·n 個節點，再加上新的 n 個，成本約 i·n。i 從 1 加到 k：n·(1 + 2 + … + k) ≈ n·k²/2 → O(k²·n)。\n\nmerge_two 只是重接指標，空間 O(1)。\n\n改進：用 min-heap 同時比 k 條串列的頭，或像 merge sort 一樣兩兩配對合併，都能降到 O(k·n·log k)。"
     },
     {
@@ -1079,8 +1619,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(n log n)", "O(h)"] },
-      "space": { "answer": "O(h)", "choices": ["O(1)", "O(h)", "O(n log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(log n)",
+          "O(n log n)",
+          "O(h)"
+        ]
+      },
+      "space": {
+        "answer": "O(h)",
+        "choices": [
+          "O(1)",
+          "O(h)",
+          "O(n log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "每個節點拜訪一次，O(n)。\n\n空間是遞迴的深度，也就是樹高 h。平衡樹 h ≈ log n；退化成一條鏈的樹 h = n。所以面試時說「O(h)，最壞 O(n)、平衡時 O(log n)」最完整。"
     },
     {
@@ -1111,8 +1667,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(h)", "choices": ["O(1)", "O(log n)", "O(h)", "O(n log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(h)", "O(log n)", "O(n)"] },
+      "time": {
+        "answer": "O(h)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(h)",
+          "O(n log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(h)",
+          "O(log n)",
+          "O(n)"
+        ]
+      },
       "explain": "每一圈往下走一層，最多走 h 層 → O(h)。\n\n為什麼不是 O(log n)？因為一般的 BST 不保證平衡。依序插入 1、2、3、…、n 會變成一條鏈，h = n。只有 AVL、紅黑樹這類自平衡樹才保證 h = O(log n)。\n\n迴圈版只用一個指標，空間 O(1)。"
     },
     {
@@ -1153,7 +1725,15 @@
           "}"
         ]
       },
-      "time": { "answer": "O(m·n)", "choices": ["O(m + n)", "O(m·n)", "O(m log n)", "O(m²)"] },
+      "time": {
+        "answer": "O(m·n)",
+        "choices": [
+          "O(m + n)",
+          "O(m·n)",
+          "O(m log n)",
+          "O(m²)"
+        ]
+      },
       "explain": "is_subtree 會走遍 root 的 m 個節點，每個節點都呼叫一次 same_tree，最多比較 n 個節點才發現不同。最壞 O(m·n)。\n\n最壞例子：所有節點的值都一樣，sub 只在最後一個葉子跟 root 的子樹不同，每次 same_tree 都要比到快結束才失敗。\n\n（這題不問空間：遞迴深度取決於兩棵樹的高度。）\n\n進階：把兩棵樹序列化成字串，再用 KMP 之類的字串比對，可以做到 O(m + n)。"
     },
     {
@@ -1206,7 +1786,15 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(h)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(h)"
+        ]
+      },
       "explain": "while 包 for 看起來是兩層，但每個節點只會進 queue 一次、出 queue 一次，總共 O(n)。\n\n（這題不問空間：queue 最多同時放「最寬那一層」的節點數。完全二元樹的最底層約 n/2 個，所以最壞 O(n)；退化成一條鏈時只有 O(1)。）"
     },
     {
@@ -1249,8 +1837,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(L)", "choices": ["O(1)", "O(L)", "O(L²)", "O(L log L)"] },
-      "space": { "answer": "O(L)", "choices": ["O(1)", "O(L)", "O(L²)", "O(log L)"] },
+      "time": {
+        "answer": "O(L)",
+        "choices": [
+          "O(1)",
+          "O(L)",
+          "O(L²)",
+          "O(L log L)"
+        ]
+      },
+      "space": {
+        "answer": "O(L)",
+        "choices": [
+          "O(1)",
+          "O(L)",
+          "O(L²)",
+          "O(log L)"
+        ]
+      },
       "explain": "一個字元往下走一層，L 個字元 L 步，每步的 dict 查詢平均 O(1)，合計 O(L)。跟 trie 裡已經存了多少字無關，這正是 trie 的賣點。\n\n最壞情況是這個字跟現有的字完全沒有共同前綴，每個字元都要建一個新節點，空間 O(L)。"
     },
     {
@@ -1282,8 +1886,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(p)", "choices": ["O(p)", "O(n·p)", "O(n)", "O(p log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(p)", "O(n)", "O(n·p)"] },
+      "time": {
+        "answer": "O(p)",
+        "choices": [
+          "O(p)",
+          "O(n·p)",
+          "O(n)",
+          "O(p log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(p)",
+          "O(n)",
+          "O(n·p)"
+        ]
+      },
       "explain": "沿著 prefix 往下走 p 層就停，答案已經存在節點的 count 裡，不用往下數。O(p)，只用一個指標，空間 O(1)。\n\n如果節點沒有存 count，就要從那個節點 DFS 往下數有幾個 is_end，成本會變成那棵子樹的大小。把資訊預先存在節點上，是 trie 題常見的技巧。"
     },
     {
@@ -1303,8 +1923,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n·p)", "choices": ["O(n)", "O(n·p)", "O(p)", "O(n log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(p)", "O(n·p)"] },
+      "time": {
+        "answer": "O(n·p)",
+        "choices": [
+          "O(n)",
+          "O(n·p)",
+          "O(p)",
+          "O(n log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(p)",
+          "O(n·p)"
+        ]
+      },
       "explain": "每個字都要檢查一次，startswith 最多比對 p 個字元，n 個字 → O(n·p)。generator／LINQ 不會建立暫存清單，空間 O(1)。\n\n只查一次的話這樣就夠了。要查很多次時，先花「所有字的總長度」建一棵 trie，之後每次查詢只要 O(p)，這就是 trie 存在的理由。"
     },
     {
@@ -1338,8 +1974,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log k)", "choices": ["O(n log n)", "O(n log k)", "O(k log n)", "O(n·k)"] },
-      "space": { "answer": "O(k)", "choices": ["O(1)", "O(k)", "O(n)", "O(log k)"] },
+      "time": {
+        "answer": "O(n log k)",
+        "choices": [
+          "O(n log n)",
+          "O(n log k)",
+          "O(k log n)",
+          "O(n·k)"
+        ]
+      },
+      "space": {
+        "answer": "O(k)",
+        "choices": [
+          "O(1)",
+          "O(k)",
+          "O(n)",
+          "O(log k)"
+        ]
+      },
       "explain": "heap 的大小始終不超過 k+1，所以每次 push／pop 是 O(log k)。做 n 次 → O(n log k)。\n\nheap 最多存 k+1 個元素，空間 O(k)。\n\n當 k 遠小於 n（例如 n = 一百萬、k = 10），log k 比 log n 小很多，這就是限制 heap 大小的好處。"
     },
     {
@@ -1368,8 +2020,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n + k log n)", "choices": ["O(n log n)", "O(n + k log n)", "O(k log n)", "O(n·k)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(k)", "O(n)", "O(log n)"] },
+      "time": {
+        "answer": "O(n + k log n)",
+        "choices": [
+          "O(n log n)",
+          "O(n + k log n)",
+          "O(k log n)",
+          "O(n·k)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(k)",
+          "O(n)",
+          "O(log n)"
+        ]
+      },
       "explain": "heapify 是由下往上調整，總成本是 O(n)，不是 O(n log n)。原因是大部分節點都在底層，往下沉的距離很短：一半的節點最多沉 0 層、四分之一沉 1 層……加總收斂到 O(n)。\n\n之後 k 次 pop，每次 O(log n)。合計 O(n + k log n)。\n\nheap 複製了全部 n 個元素，空間 O(n)。\n\n對照：一個一個 push 進空的 heap 是 O(n log n)。"
     },
     {
@@ -1409,8 +2077,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n log n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ]
+      },
       "explain": "每圈拿出兩個、放回一個，heap 少一個元素，共 n − 1 圈。每圈兩次 pop、一次 push，各 O(log n) → O(n log n)。\n\nheap 存 n 個元素，空間 O(n)。\n\n（C# 版一個一個 Enqueue 建 heap 本身也是 O(n log n)，不影響總和。）"
     },
     {
@@ -1460,8 +2144,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n·2ⁿ)", "choices": ["O(2ⁿ)", "O(n·2ⁿ)", "O(n!)", "O(n²)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(2ⁿ)", "O(n·2ⁿ)"] },
+      "time": {
+        "answer": "O(n·2ⁿ)",
+        "choices": [
+          "O(2ⁿ)",
+          "O(n·2ⁿ)",
+          "O(n!)",
+          "O(n²)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(2ⁿ)",
+          "O(n·2ⁿ)"
+        ]
+      },
       "explain": "每個元素「選或不選」兩種，共 2ⁿ 個子集合，遞迴樹有 2ⁿ 個葉子。每到一個葉子就要把 current 複製一份（最長 n），所以是 O(n·2ⁿ)。只寫 O(2ⁿ) 會漏掉複製的成本。\n\n不計輸出的話，額外空間是遞迴深度 n 加上 current 最長 n → O(n)。"
     },
     {
@@ -1521,8 +2221,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n·n!)", "choices": ["O(2ⁿ)", "O(n·2ⁿ)", "O(n·n!)", "O(n³)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n!)", "O(n·n!)"] },
+      "time": {
+        "answer": "O(n·n!)",
+        "choices": [
+          "O(2ⁿ)",
+          "O(n·2ⁿ)",
+          "O(n·n!)",
+          "O(n³)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n!)",
+          "O(n·n!)"
+        ]
+      },
       "explain": "共有 n! 種排列，每種在葉子複製一次 O(n) → O(n·n!)。中間節點的總數也不超過 e·n!，每個節點跑一次長度 n 的 for 迴圈，同樣是 O(n·n!) 等級。\n\n感受一下：n = 10 時 n! ≈ 360 萬，n = 12 已經超過 4.7 億，所以排列題的 n 通常很小。\n\n不計輸出，額外空間是 used、current 和遞迴深度，都是 O(n)。"
     },
     {
@@ -1545,9 +2261,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(2ⁿ)", "choices": ["O(n)", "O(n²)", "O(2ⁿ)", "O(n log n)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(2ⁿ)", "O(log n)"] },
-      "explain": "每次呼叫分岔成兩個，遞迴樹的節點數大約翻倍成長，O(2ⁿ)。更精確是 O(φⁿ)，φ ≈ 1.618，但面試一般寫 O(2ⁿ)。同一個 fib(k) 被重複算了非常多次。\n\n空間不是 2ⁿ：遞迴是深度優先，同一時間只有一條路徑在呼叫堆疊上，最深 n 層 → O(n)。\n\n加上記憶化（下一題）就降到 O(n)。"
+      "time": {
+        "answer": "O(2ⁿ)",
+        "choices": [
+          "O(n)",
+          "O(n²)",
+          "O(2ⁿ)",
+          "O(n log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(2ⁿ)",
+          "O(log n)"
+        ]
+      },
+      "explain": "每次呼叫分岔成兩個，遞迴樹的節點數大約翻倍成長，O(2ⁿ)。更精確是 O(φⁿ)，φ ≈ 1.618，但面試一般寫 O(2ⁿ)。同一個 fib(k) 被重複算了非常多次。\n\n空間不是 2ⁿ：遞迴是深度優先，同一時間只有一條路徑在呼叫堆疊上，最深 n 層 → O(n)。\n\n加上記憶化（下一題）就降到 O(n)。",
+      "related": [
+        "dp-1d-002"
+      ]
     },
     {
       "id": "dp-1d-002",
@@ -1575,9 +2310,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(2ⁿ)", "O(n²)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
-      "explain": "每個 k（2 到 n）只會真正計算一次，之後都是查表 O(1)，所以是 O(n)。\n\nmemo 存 n 個值，遞迴深度也是 n，空間 O(n)。\n\nDP 時間複雜度的通用算法：「狀態數 × 每個狀態的轉移成本」。這裡是 n 個狀態 × O(1)。"
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(2ⁿ)",
+          "O(n²)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ]
+      },
+      "explain": "每個 k（2 到 n）只會真正計算一次，之後都是查表 O(1)，所以是 O(n)。\n\nmemo 存 n 個值，遞迴深度也是 n，空間 O(n)。\n\nDP 時間複雜度的通用算法：「狀態數 × 每個狀態的轉移成本」。這裡是 n 個狀態 × O(1)。",
+      "related": [
+        "dp-1d-001"
+      ]
     },
     {
       "id": "dp-1d-003",
@@ -1604,8 +2358,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(log n)", "O(2ⁿ)", "O(n²)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(log n)",
+          "O(2ⁿ)",
+          "O(n²)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "迴圈 n 圈，每圈 O(1)，O(n)。\n\n每一步只依賴前兩步，所以不用整個 dp 陣列，兩個變數就夠，空間 O(1)。這叫「滾動陣列」或空間壓縮。"
     },
     {
@@ -1642,8 +2412,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n²)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"] },
+      "time": {
+        "answer": "O(n²)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
       "explain": "n 個狀態，每個狀態要回頭看前面所有 j，轉移成本 O(n)。狀態數 × 轉移成本 = O(n²)。\n\ndp 陣列 n 格，空間 O(n)。\n\n進階：維護「長度為 k 的遞增子序列的最小結尾」陣列，配合二分搜，可以做到 O(n log n)。"
     },
     {
@@ -1687,8 +2473,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n³)", "choices": ["O(n)", "O(n²)", "O(n³)", "O(2ⁿ)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(n)", "O(n²)", "O(n³)"] },
+      "time": {
+        "answer": "O(n³)",
+        "choices": [
+          "O(n)",
+          "O(n²)",
+          "O(n³)",
+          "O(2ⁿ)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)",
+          "O(n³)"
+        ]
+      },
       "explain": "兩層迴圈是 O(n²) 組 (j, i)，但每一組都要切出長度 i − j 的子字串並算 hash，這本身是 O(n)。所以最壞是 O(n³)。\n\n最壞例子：s 全是 a、字典只有 \"a\"。每個 dp[j] 都是 True，對每個 i，j 從 0 開始試，要切 s[0:i]、s[1:i]……一直到長度 1 才命中，每個 i 花 O(i²)。\n\n空間：dp 陣列 n+1 格，加上同一時間只存在一個暫時子字串，O(n)。\n\n改進：j 只試「i 減掉字典裡出現過的單字長度」，或限制子字串長度不超過最長單字。"
     },
     {
@@ -1721,8 +2523,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(m·n)", "choices": ["O(m + n)", "O(m·n)", "O(2^(m+n))", "O(m·n·log n)"] },
-      "space": { "answer": "O(m·n)", "choices": ["O(1)", "O(n)", "O(m·n)", "O(m + n)"] },
+      "time": {
+        "answer": "O(m·n)",
+        "choices": [
+          "O(m + n)",
+          "O(m·n)",
+          "O(2^(m+n))",
+          "O(m·n·log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(m·n)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(m·n)",
+          "O(m + n)"
+        ]
+      },
       "explain": "m·n 個狀態，每個狀態 O(1) 轉移 → O(m·n)。dp 表格 m·n 格 → 空間 O(m·n)。\n\n每一列只依賴上一列，所以可以壓成一維陣列，空間降到 O(n)，見下一題的做法。\n\nO(2^(m+n)) 是不做 DP、直接遞迴列舉所有路徑的成本。"
     },
     {
@@ -1762,8 +2580,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(m·n)", "choices": ["O(m + n)", "O(m·n)", "O(m·n·log n)", "O(2^m)"] },
-      "space": { "answer": "O(n)", "choices": ["O(m·n)", "O(n)", "O(m)", "O(1)"] },
+      "time": {
+        "answer": "O(m·n)",
+        "choices": [
+          "O(m + n)",
+          "O(m·n)",
+          "O(m·n·log n)",
+          "O(2^m)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(m·n)",
+          "O(n)",
+          "O(m)",
+          "O(1)"
+        ]
+      },
       "explain": "狀態還是 m·n 個，每個 O(1)，時間 O(m·n)。\n\n第 i 列只用到第 i−1 列，所以只留 prev 和 curr 兩列，每列 n+1 格。舊的 curr 被丟掉後會回收，空間 O(n)。\n\n小技巧：讓比較短的字串當 b，空間就是 O(min(m, n))。"
     },
     {
@@ -1825,8 +2659,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(V + E)", "choices": ["O(V + E)", "O(V·E)", "O(V²)", "O(E log V)"] },
-      "space": { "answer": "O(V + E)", "choices": ["O(V)", "O(V + E)", "O(V²)", "O(1)"] },
+      "time": {
+        "answer": "O(V + E)",
+        "choices": [
+          "O(V + E)",
+          "O(V·E)",
+          "O(V²)",
+          "O(E log V)"
+        ]
+      },
+      "space": {
+        "answer": "O(V + E)",
+        "choices": [
+          "O(V)",
+          "O(V + E)",
+          "O(V²)",
+          "O(1)"
+        ]
+      },
       "explain": "建圖 O(V + E)。DFS 每個節點只會被標記、展開一次，展開時走過它的鄰居；所有鄰居清單加起來是 2E。合計 O(V + E)。\n\n外層 for 裡呼叫 dfs 不會讓它變成 O(V²)，因為已經 seen 的節點不會再展開。\n\n鄰接串列存 V 個清單、共 2E 個項目，加上 seen 和遞迴深度最多 V → O(V + E)。"
     },
     {
@@ -1884,8 +2734,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(m·n)", "choices": ["O(m·n)", "O((m·n)²)", "O(m + n)", "O(m·n·log(m·n))"] },
-      "space": { "answer": "O(m·n)", "choices": ["O(1)", "O(m + n)", "O(m·n)", "O(min(m, n))"] },
+      "time": {
+        "answer": "O(m·n)",
+        "choices": [
+          "O(m·n)",
+          "O((m·n)²)",
+          "O(m + n)",
+          "O(m·n·log(m·n))"
+        ]
+      },
+      "space": {
+        "answer": "O(m·n)",
+        "choices": [
+          "O(1)",
+          "O(m + n)",
+          "O(m·n)",
+          "O(min(m, n))"
+        ]
+      },
       "explain": "雙層迴圈裡再呼叫 DFS，看起來像 O((m·n)²)。但每一格陸地最多被「淹掉」一次，淹掉後就變成 '0'，不會再展開；每格最多被 4 個鄰居檢查一次。全部加起來 O(m·n)。\n\n空間來自遞迴深度。最壞情況是整片都是陸地，DFS 會像蛇一樣走遍所有格子，深度可達 m·n → O(m·n)。改成 BFS 的話，queue 的大小是 O(min(m, n)) 等級。"
     },
     {
@@ -1940,8 +2806,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(V + E)", "choices": ["O(V + E)", "O(V·E)", "O(V²)", "O(V log V + E)"] },
-      "space": { "answer": "O(V + E)", "choices": ["O(V)", "O(E)", "O(V + E)", "O(V²)"] },
+      "time": {
+        "answer": "O(V + E)",
+        "choices": [
+          "O(V + E)",
+          "O(V·E)",
+          "O(V²)",
+          "O(V log V + E)"
+        ]
+      },
+      "space": {
+        "answer": "O(V + E)",
+        "choices": [
+          "O(V)",
+          "O(E)",
+          "O(V + E)",
+          "O(V²)"
+        ]
+      },
       "explain": "建圖 O(V + E)。每個節點最多進出 queue 一次，出 queue 時走過它所有的出邊，所有出邊加起來 E 條。合計 O(V + E)。\n\n鄰接串列 O(V + E)，indegree、queue、order 都是 O(V) → 空間 O(V + E)。"
     },
     {
@@ -1987,8 +2869,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(V·E)", "choices": ["O(V + E)", "O(V·E)", "O(V log V)", "O(E log V)"] },
-      "space": { "answer": "O(V)", "choices": ["O(1)", "O(V)", "O(V·E)", "O(V²)"] },
+      "time": {
+        "answer": "O(V·E)",
+        "choices": [
+          "O(V + E)",
+          "O(V·E)",
+          "O(V log V)",
+          "O(E log V)"
+        ]
+      },
+      "space": {
+        "answer": "O(V)",
+        "choices": [
+          "O(1)",
+          "O(V)",
+          "O(V·E)",
+          "O(V²)"
+        ]
+      },
       "explain": "BFS 的骨架是 O(V + E)，但每次檢查鄰居都在 list 裡線性搜尋，seen 最多有 V 個元素，每次 O(V)。鄰居總共被檢查 2E 次 → O(V·E)。\n\n這就是陣列題 `in list` 陷阱的圖論版。seen 換成 set／HashSet，每次查詢變平均 O(1)，就回到 O(V + E)。\n\nseen 和 queue 最多 V 個，額外空間 O(V)。"
     },
     {
@@ -2038,8 +2936,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O((V + E) log V)", "choices": ["O(V + E)", "O((V + E) log V)", "O(V²)", "O(V·E)"] },
-      "space": { "answer": "O(V + E)", "choices": ["O(V)", "O(V + E)", "O(V²)", "O(log V)"] },
+      "time": {
+        "answer": "O((V + E) log V)",
+        "choices": [
+          "O(V + E)",
+          "O((V + E) log V)",
+          "O(V²)",
+          "O(V·E)"
+        ]
+      },
+      "space": {
+        "answer": "O(V + E)",
+        "choices": [
+          "O(V)",
+          "O(V + E)",
+          "O(V²)",
+          "O(log V)"
+        ]
+      },
       "explain": "每次成功放鬆一條邊才 push，所以 heap 裡最多 O(E) 個元素，每次 push／pop 是 O(log E)。因為 E ≤ V²，log E ≤ 2 log V，所以 log E 和 log V 同等級。總共 O((V + E) log V)，連通圖時常寫成 O(E log V)。\n\n`if d > dist[u]: continue` 是「延遲刪除」：同一個節點可能在 heap 裡有好幾筆舊紀錄，跳過過期的就好。\n\nheap 最多 O(E) 筆、dist 最多 V 筆 → O(V + E)。\n\nO(V²) 是不用 heap、每次掃整個陣列找最小值的版本，在稠密圖反而比較好。"
     },
     {
@@ -2078,8 +2992,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(V·E)", "choices": ["O(V + E)", "O(V·E)", "O(E log V)", "O(V²)"] },
-      "space": { "answer": "O(V)", "choices": ["O(1)", "O(V)", "O(E)", "O(V·E)"] },
+      "time": {
+        "answer": "O(V·E)",
+        "choices": [
+          "O(V + E)",
+          "O(V·E)",
+          "O(E log V)",
+          "O(V²)"
+        ]
+      },
+      "space": {
+        "answer": "O(V)",
+        "choices": [
+          "O(1)",
+          "O(V)",
+          "O(E)",
+          "O(V·E)"
+        ]
+      },
       "explain": "外層 V − 1 輪，每輪掃過全部 E 條邊 → O(V·E)。為什麼要 V − 1 輪？因為最短路徑最多經過 V − 1 條邊，每一輪至少能把正確距離往外推一條邊。\n\n只存 dist 陣列，空間 O(V)（edges 是輸入，不算額外空間）。\n\n比 Dijkstra 慢，但可以處理負權邊；第 V 輪如果還能放鬆，代表有負環。"
     },
     {
@@ -2135,7 +3065,15 @@
           "}"
         ]
       },
-      "time": { "answer": "O(m·α(n))", "choices": ["O(m·α(n))", "O(m·n)", "O(m + n²)", "O(m·√n)"] },
+      "time": {
+        "answer": "O(m·α(n))",
+        "choices": [
+          "O(m·α(n))",
+          "O(m·n)",
+          "O(m + n²)",
+          "O(m·√n)"
+        ]
+      },
       "explain": "同時用了路徑壓縮和按秩合併，m 次操作的總成本是 O(m·α(n))。α(n) 長得極慢，在宇宙原子數那麼大的 n 之下都不超過 5，實務上當作常數，所以常說「攤提接近 O(1)」。\n\n只做按秩合併、不做路徑壓縮的話，樹高被限制在 O(log n)，每次 find 是 O(log n)。兩個都不做，最壞會退化成一條鏈，每次 O(n)。\n\n（這題不問空間：parent、rank 兩個陣列是 O(n)。）"
     },
     {
@@ -2171,7 +3109,15 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
+      "time": {
+        "answer": "O(n log n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
       "explain": "排序 O(n log n)，之後掃一次 O(n)，排序主導 → O(n log n)。\n\n區間題的第一步幾乎都是「依起點排序」，所以 O(n log n) 是很常見的答案。如果題目保證輸入已排序，就只剩 O(n)。\n\n（這題不問空間：輸出最多 n 個區間，排序的額外空間依語言而定。）"
     },
     {
@@ -2216,8 +3162,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(log n)", "O(n²)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ]
+      },
       "explain": "三段迴圈共用同一個 i，i 從 0 走到 n 只走一次，合計 O(n)。不需要排序，因為輸入已經排好了。\n\n可以用二分搜在 O(log n) 找到插入位置，但結果陣列還是要把 n 個區間放進去，所以整體仍是 O(n)。\n\nresult 最多 n+1 個區間，空間 O(n)。"
     },
     {
@@ -2247,8 +3209,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(n³)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(n³)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "一次掃描，每步 O(1)，O(n)；只用兩個變數，O(1) 空間。\n\n對照：列舉所有子陣列再加總是 O(n³)；列舉起點、邊走邊加是 O(n²)；分治法是 O(n log n)；Kadane 的貪心觀察（前面的和是負的就丟掉重來）直接做到 O(n)。\n\n小陷阱：如果寫成 `for x in nums[1:]`，Python 的切片會複製一份，空間就變 O(n)。"
     },
     {
@@ -2279,8 +3257,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n²)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
       "explain": "只記「目前能到的最遠位置」，掃一次就知道答案，O(n) 時間、O(1) 空間。\n\n對照：用 DP 記錄每一格能不能到，並從每一格往後試所有跳法，是 O(n²)；暴力遞迴試所有路徑是指數級。貪心之所以快，是因為它證明了「只要知道最遠能到哪」就夠了。"
     },
     {
@@ -2312,8 +3306,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(√n)", "choices": ["O(n)", "O(√n)", "O(log n)", "O(n log n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(√n)", "O(log n)", "O(n)"] },
+      "time": {
+        "answer": "O(√n)",
+        "choices": [
+          "O(n)",
+          "O(√n)",
+          "O(log n)",
+          "O(n log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(√n)",
+          "O(log n)",
+          "O(n)"
+        ]
+      },
       "explain": "條件是 `i * i <= n`，也就是 i ≤ √n，最多跑 √n 圈。如果 n 有大於 √n 的因數，一定有一個對應的因數小於 √n，所以檢查到 √n 就夠。\n\n數字感：n = 10¹² 時，O(n) 要一兆圈，O(√n) 只要一百萬圈，O(log n) 只要 40 圈。"
     },
     {
@@ -2348,8 +3358,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(log n)", "choices": ["O(n)", "O(log n)", "O(√n)", "O(1)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "time": {
+        "answer": "O(log n)",
+        "choices": [
+          "O(n)",
+          "O(log n)",
+          "O(√n)",
+          "O(1)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(√n)"
+        ]
+      },
       "explain": "每圈 `n >>= 1` 就是 n 除以 2，跑的圈數等於 n 的二進位位數，約 log₂n。\n\n直接乘 n 次是 O(n)。快速冪利用 base² → base⁴ → base⁸ 的平方，把 n 次乘法壓成 log n 次，例如算 3¹⁰⁰⁰⁰⁰⁰ 只要約 20 圈。"
     },
     {
@@ -2379,8 +3405,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(log n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "time": {
+        "answer": "O(log n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(√n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(√n)"
+        ]
+      },
       "explain": "每圈除以 10，圈數等於位數 ⌊log₁₀ n⌋ + 1。n = 1,000,000 只要 7 圈。\n\nlog 的底數不影響 Big-O：log₁₀ n = log₂ n ÷ log₂ 10，只差一個常數倍，所以都寫 O(log n)。\n\n容易誤判成 O(n)：要分清楚「n 的數值」和「n 的位數」。這裡的成本跟位數成正比。"
     },
     {
@@ -2419,8 +3461,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log log n)", "choices": ["O(n)", "O(n log log n)", "O(n log n)", "O(n√n)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(√n)", "O(n)", "O(n log n)"] },
+      "time": {
+        "answer": "O(n log log n)",
+        "choices": [
+          "O(n)",
+          "O(n log log n)",
+          "O(n log n)",
+          "O(n√n)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(√n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
       "explain": "只有質數 p 才會往下刪，每個 p 刪掉約 n/p 個倍數。總成本 ≈ n·(1/2 + 1/3 + 1/5 + 1/7 + …)，質數倒數和成長得像 log log n，所以是 O(n log log n)。\n\nlog log n 長得非常慢，n = 10⁹ 時也才約 3，實務上接近線性。\n\n如果不檢查 `is_prime[i]`、對每個 i 都刪倍數，就變成調和級數 n·(1/2 + 1/3 + 1/4 + …) = O(n log n)。\n\nis_prime 陣列 n 格，空間 O(n)。"
     },
     {
@@ -2448,8 +3506,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(n√n)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(log n)", "O(n)", "O(√n)"] },
+      "time": {
+        "answer": "O(n log n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(n√n)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(√n)"
+        ]
+      },
       "explain": "內層以步長 i 從 i 走到 n，跑 n/i 圈。總和 = n/1 + n/2 + n/3 + … + n/n = n·(1 + 1/2 + … + 1/n)。\n\n括號裡是調和級數，約等於 ln n，所以總共 O(n log n)。\n\n這是 log n 的另一個來源：不是「除以 2」，而是調和級數。看到「內層跑 n/i 次」就要想到它。"
     },
     {
@@ -2489,9 +3563,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n log n)", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
-      "explain": "內層每圈右移一位，圈數等於 i 的二進位位數，最多約 log₂n。外層 n+1 次 → O(n log n)。\n\nresult 有 n+1 格，空間 O(n)。\n\n下一題用 DP 重用之前的結果，可以降到 O(n)。"
+      "time": {
+        "answer": "O(n log n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(log n)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
+      "explain": "內層每圈右移一位，圈數等於 i 的二進位位數，最多約 log₂n。外層 n+1 次 → O(n log n)。\n\nresult 有 n+1 格，空間 O(n)。\n\n下一題用 DP 重用之前的結果，可以降到 O(n)。",
+      "related": [
+        "bits-002"
+      ]
     },
     {
       "id": "bits-002",
@@ -2516,9 +3609,28 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(log n)", "O(n²)"] },
-      "space": { "answer": "O(n)", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"] },
-      "explain": "i 右移一位（i >> 1）一定比 i 小，答案已經算好了；再加上最低位是不是 1。每個 i 只做 O(1) 的事，總共 O(n)。\n\nresult 有 n+1 格，空間 O(n)。\n\n這題同時是 Bit Manipulation 和 DP：重用子問題，把 O(n log n) 降到 O(n)。"
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(log n)",
+          "O(n²)"
+        ]
+      },
+      "space": {
+        "answer": "O(n)",
+        "choices": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ]
+      },
+      "explain": "i 右移一位（i >> 1）一定比 i 小，答案已經算好了；再加上最低位是不是 1。每個 i 只做 O(1) 的事，總共 O(n)。\n\nresult 有 n+1 格，空間 O(n)。\n\n這題同時是 Bit Manipulation 和 DP：重用子問題，把 O(n log n) 降到 O(n)。",
+      "related": [
+        "bits-001"
+      ]
     },
     {
       "id": "bits-003",
@@ -2543,8 +3655,24 @@
           "}"
         ]
       },
-      "time": { "answer": "O(n)", "choices": ["O(n)", "O(n log n)", "O(1)", "O(n²)"] },
-      "space": { "answer": "O(1)", "choices": ["O(1)", "O(n)", "O(log n)", "O(n log n)"] },
+      "time": {
+        "answer": "O(n)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(1)",
+          "O(n²)"
+        ]
+      },
+      "space": {
+        "answer": "O(1)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n log n)"
+        ]
+      },
       "explain": "掃一次，每步一個 XOR，O(n)。x ^ x = 0、x ^ 0 = x，所以成對的數全部抵銷，剩下唯一的那個。\n\n只用一個變數，空間 O(1)。對照：用 set 或 dict 計數也是 O(n) 時間，但要 O(n) 空間。"
     }
   ]

@@ -25,7 +25,11 @@ python3 -m http.server 8000
 
 題庫在 [`data/questions.json`](data/questions.json)，格式與出題規則寫在 [`.claude/skills/add-bigo-questions/SKILL.md`](.claude/skills/add-bigo-questions/SKILL.md)。
 
-在 Claude Code 裡執行 `/add-bigo-questions`（可加參數，例如 `/add-bigo-questions 5 binary-search`），會依規則出題、驗證後 push。
+有兩種方式：
+
+1. **網站上的按鈕**：「題庫」頁最下面的「新增 10 題」會打開 GitHub Actions 的「新增題目」workflow，按 Run workflow 就會由 Claude 出題、查重、驗證並 push，網站跟著更新。
+   - 第一次使用前要設定 secret：在本機執行 `claude setup-token` 產生 token，再執行 `gh secret set CLAUDE_CODE_OAUTH_TOKEN -R ngkaizhe/bigo-daily` 貼上。用這個 token 跑的用量計入 Claude 訂閱，不走 API 計費。
+2. **在 Claude Code 裡**執行 `/add-bigo-questions`（可加參數，例如 `/add-bigo-questions 10 binary-search`）。
 
 手動加題的話，改完先跑驗證：
 

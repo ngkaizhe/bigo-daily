@@ -1,6 +1,6 @@
 ---
 name: add-bigo-questions
-description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的時間／空間複雜度猜謎題，驗證後 commit 並 push 到 main，讓 GitHub Pages 自動更新。使用者說「加題目」「擴充題庫」「新增 Big-O 題」「/add-bigo-questions」，或排程任務呼叫這個 skill 時使用。可帶參數：題數（預設 5）與主題 key（例如 `5 binary-search`）。
+description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的時間／空間複雜度猜謎題，查重、驗證後 commit 並 push 到 main，讓 GitHub Pages 自動更新。使用者說「加題目」「擴充題庫」「新增 Big-O 題」「/add-bigo-questions」，或 GitHub Actions 的「新增題目」workflow 呼叫時使用。可帶參數：題數（預設 10）與主題 key（例如 `10 binary-search`）。
 ---
 
 # 新增 Big-O 題目
@@ -11,7 +11,7 @@ description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的
 
 ## 參數
 
-- 第一個數字：要新增的題數，預設 5，上限 10。
+- 第一個數字：要新增的題數，預設 10，上限 15。
 - 主題 key（可選）：只出這個主題。沒指定時，依下面的「挑主題」規則決定。
 
 ## 步驟
@@ -19,7 +19,7 @@ description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的
 ### 1. 了解現況
 
 1. `git pull` 拿最新版本。
-2. 讀 `data/questions.json`，統計每個主題的題數，列出所有既有題目的 `title`、`context`，避免出重複的題目（同一個程式碼模式、同一個陷阱，就算換了變數名也算重複）。
+2. 讀 `data/questions.json`，統計每個主題的題數，**把所有既有題目的 `title`、`context` 和考的重點（哪個陷阱、哪種複雜度來源）列成一張清單**，出題前先對照，避免重複。重複的定義見下面的「查重」。
 3. 跑一次 `python3 tools/validate.py`，確認起點是乾淨的。
 
 ### 2. 挑主題
@@ -43,9 +43,12 @@ description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的
   "code": { "python": ["逐行"], "csharp": ["逐行"] },
   "time":  { "answer": "O(...)", "choices": ["4 個選項，含答案"] },
   "space": { "answer": "O(...)", "choices": ["4 個選項，含答案"] },
-  "explain": "繁體中文、台灣用語的解釋。段落之間用 \\n\\n，行內程式碼用反引號。"
+  "explain": "繁體中文、台灣用語的解釋。段落之間用 \\n\\n，行內程式碼用反引號。",
+  "related": ["<可選：刻意做成對照的題目 id，雙方都要互相列出>"]
 }
 ```
+
+改檔時用 Python 讀進來、append、再用 `json.dump(data, f, ensure_ascii=False, indent=2)` 寫回並補一個結尾換行，保持現有排版。新題加在 questions 陣列的最後面。
 
 `space` 可以省略：空間複雜度會因為語言或實作而不同（例如就地排序的額外空間、hash set 的大小取決於字元集）時，就不要問，在 explain 裡說明為什麼不問。
 
@@ -76,7 +79,24 @@ description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的
 - 圖的 O(V + E) vs 用了錯的資料結構變成 O(V·E)
 - 字串比較、hash 字串本身是 O(長度)
 
-### 4. 驗證（全部通過才能 commit）
+### 4. 查重（每一題都要做）
+
+以下任一種情況都算重複，要換題：
+
+- 同一個程式碼模式＋同一個答案，只是換了變數名、函式名或包裝的故事。
+- 考的是同一個陷阱、同一種複雜度來源（例如已經有「迴圈裡 `pop(0)` → O(n²)」，就不要再出「迴圈裡 `RemoveAt(0)`」）。
+- 只是把既有題目的輸入換一種資料結構，但推理過程一模一樣。
+
+可以接受的「相似」：刻意做成對照的兩題，例如同一個目標用 list 和 set 各寫一次，答案不同、讓使用者比較。這種要在兩題都加上 `related` 互相指向，驗證腳本會檢查兩題的答案確實不同。
+
+做法：
+
+1. 寫好新題後跑 `python3 tools/validate.py --neighbors <所有新題 id>`，它會列出每題最像的 3 題（程式碼相似度與標題相似度）。
+2. **逐題**看列出來的鄰居，跟步驟 1 的清單對照，問自己：「使用者答過那題之後，這題還能讓他學到新東西嗎？」不能就換題。
+3. 驗證腳本會直接擋下標題重複、或程式碼正規化後相似度 ≥ 0.95 的題目；但相似度低不代表不重複（同一個概念可以寫成很不一樣的程式碼），所以第 2 步的人工判斷不能省。
+4. 新題彼此之間也要查重。
+
+### 5. 驗證（全部通過才能 commit）
 
 1. 跑驗證腳本，含 C# 編譯：
 
@@ -90,19 +110,19 @@ description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的
 3. 用幾組小輸入實際執行 Python 片段，確認程式本身是對的（回傳值合理、不會丟例外）。
 4. 自己再當一次挑戰者：假設一個很懂演算法的面試官看這題，他會不會說「答案其實是另一個」？會的話就改題目、改 context，或刪掉這題。
 
-### 5. Commit 與 push
+### 6. Commit 與 push
 
 - 直接 commit 到 main 並 push（GitHub Pages 從 main 部署）。這是使用者自己的練習用 repo，已經同意自動更新。
 - **commit message 不要寫答案**，使用者會看到 commit 紀錄。只寫新增了哪些題目 id 和主題：
 
   ```bash
   git add data/questions.json tools/validate.py
-  git commit -m "feat: 新增 5 題（binary-search ×2、heap、graphs、dp-1d）" -m "binary-search-008, binary-search-009, heap-004, graphs-005, dp-1d-006" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+  git commit -m "feat: 新增 10 題（binary-search ×3、heap ×2、graphs ×2、dp-1d ×3）" -m "binary-search-008, binary-search-009, heap-004, graphs-005, dp-1d-006" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
   git push
   ```
 
 - push 失敗（例如遠端有新的 commit）時，`git pull --rebase` 後重新跑驗證再 push。不要 force push。
 
-### 6. 回報
+### 7. 回報
 
-用繁體中文簡短回報：新增了幾題、各屬於哪個主題、題庫現在總共幾題。**不要在回報裡寫出題目的答案**，使用者之後要自己作答。
+用繁體中文簡短回報：新增了幾題、各屬於哪個主題、題庫現在總共幾題、有沒有因為重複或有爭議而放棄的題目。**不要在回報裡寫出題目的答案**，使用者之後要自己作答。

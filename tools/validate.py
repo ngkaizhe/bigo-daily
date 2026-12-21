@@ -3,12 +3,15 @@
 
 檢查項目：
   1. 格式：必要欄位、id 唯一、topic 存在、每組選項 4 個且不重複、答案在選項裡。
-  2. Python 片段：能被 ast.parse 解析。
-  3. C# 片段（加 --csharp）：全部包進一個專案用 dotnet build 編譯。
+  2. 重複：標題重複、程式碼幾乎一樣（識別字正規化後相似度 ≥ 0.95）都算錯誤。
+     刻意做成對照的兩題要互相列在 related 裡，而且答案必須不同。
+  3. Python 片段：能被 ast.parse 解析。
+  4. C# 片段（加 --csharp）：全部包進一個專案用 dotnet build 編譯。
 
 用法：
   python3 tools/validate.py
   python3 tools/validate.py --csharp
+  python3 tools/validate.py --neighbors heap-004 graphs-005   # 新題查重：列出最像的 3 題
   python3 tools/validate.py --csharp --dotnet "/mnt/c/Program Files/dotnet/dotnet.exe"
 """
 import argparse
@@ -136,7 +139,111 @@ def validate_schema(data):
         check_choice_block(errors, qid, "time", q.get("time"))
         if "space" in q:
             check_choice_block(errors, qid, "space", q["space"])
+        if "related" in q and (not isinstance(q["related"], list) or not all(isinstance(x, str) for x in q["related"])):
+            fail(errors, qid, "related 必須是題目 id 的陣列")
     return errors
+
+
+# ---------- 重複題目檢查 ----------
+
+PY_KEYWORDS = set(
+    "def return for in if else elif while not and or is None True False class import from "
+    "range len lambda break continue yield with as try except finally pass global nonlocal".split()
+)
+CS_KEYWORDS = set(
+    "public private protected static void int long bool char string var new return for foreach in "
+    "if else while do break continue null true false class readonly const out ref using".split()
+)
+NEAR_DUPLICATE = 0.95  # 相似度到這裡幾乎就是同一段程式碼
+
+
+def code_tokens(lines, keywords):
+    """把程式碼轉成 token 序列，識別字一律換成 ID，所以只改變數名稱也會被抓到。"""
+    text = "\n".join(lines)
+    text = re.sub(r"#.*|//.*", "", text)
+    tokens = re.findall(r"[A-Za-z_]\w*|\d+|\S", text)
+    return [t if t in keywords or not re.match(r"[A-Za-z_]", t) else "ID" for t in tokens]
+
+
+def norm_title(title):
+    return re.sub(r"[\s（）()「」、，,.。：:？?！!·]", "", title).lower()
+
+
+def similarity(a, b):
+    import difflib
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+
+
+def pair_similarity(qa, qb, cache):
+    def toks(q):
+        if q["id"] not in cache:
+            cache[q["id"]] = (
+                code_tokens(q["code"]["python"], PY_KEYWORDS),
+                code_tokens(q["code"]["csharp"], CS_KEYWORDS),
+            )
+        return cache[q["id"]]
+    pa, ca = toks(qa)
+    pb, cb = toks(qb)
+    return max(similarity(pa, pb), similarity(ca, cb))
+
+
+def same_answers(qa, qb):
+    def ans(q, key):
+        return q[key]["answer"] if key in q else None
+    return ans(qa, "time") == ans(qb, "time") and ans(qa, "space") == ans(qb, "space")
+
+
+def validate_duplicates(data):
+    errors = []
+    qs = data["questions"]
+    by_id = {q["id"]: q for q in qs}
+    titles = {}
+    for q in qs:
+        key = norm_title(q["title"])
+        if key in titles:
+            fail(errors, q["id"], f"標題跟 {titles[key]} 重複")
+        titles[key] = q["id"]
+        for rid in q.get("related", []):
+            other = by_id.get(rid)
+            if other is None:
+                fail(errors, q["id"], f"related 指到不存在的題目 {rid}")
+            elif q["id"] not in other.get("related", []):
+                fail(errors, q["id"], f"related 必須雙向標注（{rid} 也要列出 {q['id']}）")
+            elif same_answers(q, other):
+                fail(errors, q["id"], f"跟對照題 {rid} 的答案完全一樣，這是重複題，不是對照題")
+    cache = {}
+    for i, qa in enumerate(qs):
+        for qb in qs[i + 1:]:
+            if qb["id"] in qa.get("related", []):
+                continue
+            r = pair_similarity(qa, qb, cache)
+            if r >= NEAR_DUPLICATE:
+                fail(errors, qa["id"], f"程式碼跟 {qb['id']} 幾乎一樣（相似度 {r:.2f}）")
+    return errors
+
+
+def print_neighbors(data, ids, top=3):
+    """列出指定題目最像的幾題，給出題者人工判斷是不是同一個概念。"""
+    qs = data["questions"]
+    by_id = {q["id"]: q for q in qs}
+    cache = {}
+    for qid in ids:
+        q = by_id.get(qid)
+        if q is None:
+            print(f"[{qid}] 找不到這題")
+            continue
+        scored = []
+        for other in qs:
+            if other["id"] == qid:
+                continue
+            code_r = pair_similarity(q, other, cache)
+            title_r = similarity(norm_title(q["title"]), norm_title(other["title"]))
+            scored.append((max(code_r, title_r), code_r, title_r, other))
+        scored.sort(key=lambda x: -x[0])
+        print(f"[{qid}] {q['title']}（{q['time']['answer']}）")
+        for _, code_r, title_r, other in scored[:top]:
+            mark = "  ← related" if other["id"] in q.get("related", []) else ""
+            print(f"    程式碼 {code_r:.2f}／標題 {title_r:.2f}  {other['id']} {other['title']}（{other['time']['answer']}）{mark}")
 
 
 def validate_python(data):
@@ -205,6 +312,7 @@ def main():
     parser.add_argument("--csharp", action="store_true", help="用 dotnet build 編譯所有 C# 片段")
     parser.add_argument("--dotnet", default=os.environ.get("DOTNET", "dotnet"), help="dotnet 執行檔路徑")
     parser.add_argument("--tfm", default="net8.0", help="編譯用的 TargetFramework")
+    parser.add_argument("--neighbors", nargs="+", metavar="ID", help="列出這些題目最相似的 3 題（新題查重用）")
     args = parser.parse_args()
 
     with open(DATA, encoding="utf-8") as f:
@@ -212,7 +320,11 @@ def main():
 
     errors = validate_schema(data)
     if not errors:
+        errors += validate_duplicates(data)
         errors += validate_python(data)
+    if not errors and args.neighbors:
+        print_neighbors(data, args.neighbors)
+        print()
     if not errors and args.csharp:
         errors += validate_csharp(data, args.dotnet, args.tfm)
 

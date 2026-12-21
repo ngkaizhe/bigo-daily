@@ -1,0 +1,79 @@
+name: 新增題目
+
+# 手動觸發：到 Actions → 新增題目 → Run workflow。
+# 用 CLAUDE_CODE_OAUTH_TOKEN（在本機跑 `claude setup-token` 產生）驗證，用量計入 Claude 訂閱，不走 API 計費。
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "要新增幾題"
+        required: true
+        default: "10"
+      topic:
+        description: "只出這個主題（留空就自動挑，例如 binary-search）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: add-questions
+  cancel-in-progress: false
+
+jobs:
+  add-questions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: 設定 git 身分
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: 起點檢查
+        run: |
+          python3 tools/validate.py --csharp
+          echo "BEFORE=$(python3 -c 'import json; print(len(json.load(open("data/questions.json"))["questions"]))')" >> "$GITHUB_ENV"
+
+      - name: 用 Claude 出題
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            讀 .claude/skills/add-bigo-questions/SKILL.md，完全照裡面的流程執行。
+            參數：新增 ${{ inputs.count }} 題，主題：${{ inputs.topic || '自動挑選' }}。
+            這是在 GitHub Actions 上執行，沒有人可以回答問題，不要停下來詢問；
+            有疑慮的題目直接不出，寧可少出也不要出錯。
+            dotnet 已安裝，驗證時用 `python3 tools/validate.py --csharp`。
+            完成後 commit 並 push 到 main。
+          claude_args: >-
+            --allowedTools "Bash,Read,Write,Edit,Glob,Grep"
+
+      - name: 確認結果
+        run: |
+          git fetch origin main
+          git log --oneline -3 origin/main
+          git checkout origin/main -- data/questions.json tools/validate.py
+          python3 tools/validate.py --csharp
+          AFTER=$(python3 -c 'import json; print(len(json.load(open("data/questions.json"))["questions"]))')
+          echo "題數：$BEFORE → $AFTER"
+          if [ "$AFTER" -le "$BEFORE" ]; then
+            echo "::error::main 上的題庫沒有增加，請看上一步 Claude 的輸出"
+            exit 1
+          fi
+
+      - name: 觸發 GitHub Pages 重新部署
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages 會在下次 push 時更新"
