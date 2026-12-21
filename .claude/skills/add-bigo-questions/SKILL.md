@@ -58,9 +58,11 @@ description: 幫「每日 Big-O」題庫（data/questions.json）新增原創的
 - **兩種語言的複雜度必須一模一樣**。Python 和 C# 行為不同的地方要特別注意：
   - Python 切片 `a[i:j]` 會複製；C# 對陣列用 range `a[i..j]` 也會複製，但 `Span`、`Take()` 不會。
   - Python 的 `s += ch` 在 CPython 有就地擴充的優化，不要用它當 O(n²) 的題目；用「往前接」`ch + s` 或在 explain 裡講清楚。
-  - Python 整數是任意精度；題目跟數值大小有關時，在 context 寫「以 n 的數值大小來看」，C# 用 `long`。
+  - Python 整數是任意精度；題目跟數值大小有關時，在 context 寫「以 n 的數值大小來看」，C# 用 `long`。這類題目（位元、位數、gcd）在 explain 裡要補一句：固定 32／64 位元整數的圈數有上限，也常被說成 O(1)，這題以數值大小來看。
   - `PriorityQueue` 用整批元素建構時才會 heapify（O(n)）；一個一個 Enqueue 是 O(n log n)。
-- **答案取最緊的上界（tight bound）**，而且是題目 context 指定的情況（沒寫就是最壞情況）。
+- **答案取最緊的上界（tight bound）**，而且是題目 context 指定的情況。
+- **最好和最壞情況的複雜度不同時，context 一定要寫明問哪一種**，最好附上會觸發它的輸入（例如「問最壞情況，例如 nums 由大到小」）。不要只靠「沒寫就是最壞」的慣例，使用者會卡在這種爭議上。
+- explain 的每一句論證都要邏輯完整、讀得通；寫完自己再讀一次，特別是證明「為什麼會減半／為什麼是攤提」的句子。
 - **選項**：4 個，不能重複，**干擾選項不能跟正確答案等價**（例如答案 O(1) 時不能放 O(2)、O(26)；答案 O(n) 時不能放 O(2n)、O(n + 5)）。干擾選項要是使用者真的可能誤選的答案，例如忘了切片成本、忘了遞迴堆疊、把攤提 O(n) 看成 O(n²)。
 - **explain** 要說明「為什麼」：迴圈跑幾圈、每圈成本多少、怎麼加總。有陷阱就點出陷阱，有更好的寫法就提一句。數字感（n = 一百萬時大約幾步）對 log n 的題目特別有幫助。
 - C# 片段只寫方法或類別本體，省略 `using System; using System.Collections.Generic; using System.Linq;`。可以用的共用型別：`ListNode`（val、next）、`TreeNode`（val、left、right）、`CountingTrieNode`（children、count），以及繼承來的 `MergeTwo(ListNode, ListNode)`。需要新的共用型別時，加到 `tools/validate.py` 的 `CS_PRELUDE`。
